@@ -1,0 +1,42 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1074,
+    "output_tokens": 713,
+    "seconds": 3.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_scheme(unittest.TestCase):\n\n    def test_get_scheme_1(self):\n        # Example from the docstring\n        urlhandler = URLHandler(\"https://www.baidu.com/s?wd=aaa&rsv_spt=1#page\")\n        self.assertEqual(urlhandler.get_scheme(), \"https\")\n\n    def test_get_scheme_2(self):\n        # http scheme with a host and path\n        urlhandler = URLHandler(\"http://example.com/index.html\")\n        self.assertEqual(urlhandler.get_scheme(), \"http\")\n\n    def test_get_scheme_3(self):\n        # Scheme other than http/https is returned as-is\n        urlhandler = URLHandler(\"ftp://files.example.org/pub/readme.txt\")\n        self.assertEqual(urlhandler.get_scheme(), \"ftp\")\n\n    def test_get_scheme_4(self):\n        # URL with no path, query or fragment still yields the scheme\n        urlhandler = URLHandler(\"https://www.example.com\")\n        self.assertEqual(urlhandler.get_scheme(), \"https\")\n\n    def test_get_scheme_5(self):\n        # Scheme is returned as a string, without the \"://\" separator\n        urlhandler = URLHandler(\"https://www.baidu.com:8080/s?wd=aaa\")\n        scheme = urlhandler.get_scheme()\n        self.assertIsInstance(scheme, str)\n        self.assertEqual(scheme, \"https\")\n        self.assertNotIn(\"://\", scheme)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1586,
+    "output_tokens": 836,
+    "seconds": 3.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_host(unittest.TestCase):\n\n    def test_get_host_1(self):\n        # Example from the docstring\n        urlhandler = URLHandler(\"https://www.baidu.com/s?wd=aaa&rsv_spt=1#page\")\n        self.assertEqual(urlhandler.get_host(), \"www.baidu.com\")\n\n    def test_get_host_2(self):\n        # http scheme with a simple host and a path\n        urlhandler = URLHandler(\"http://example.com/index.html\")\n        self.assertEqual(urlhandler.get_host(), \"example.com\")\n\n    def test_get_host_3(self):\n        # URL with no path, query or fragment still yields the host domain name\n        urlhandler = URLHandler(\"https://www.example.com\")\n        self.assertEqual(urlhandler.get_host(), \"www.example.com\")\n\n    def test_get_host_4(self):\n        # Host is returned without the scheme, path, query or fragment\n        urlhandler = URLHandler(\"https://docs.example.org/guide/start?lang=en#intro\")\n        host = urlhandler.get_host()\n        self.assertIsInstance(host, str)\n        self.assertEqual(host, \"docs.example.org\")\n        self.assertNotIn(\"://\", host)\n        self.assertNotIn(\"/\", host)\n        self.assertNotIn(\"?\", host)\n        self.assertNotIn(\"#\", host)\n\n    def test_get_host_5(self):\n        # Host is extracted when the URL has a query but no path\n        urlhandler = URLHandler(\"https://www.baidu.com?wd=aaa\")\n        self.assertEqual(urlhandler.get_host(), \"www.baidu.com\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2145,
+    "output_tokens": 986,
+    "seconds": 3.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_path(unittest.TestCase):\n\n    def test_get_path_1(self):\n        # Example from the docstring: path includes query and fragment\n        urlhandler = URLHandler(\"https://www.baidu.com/s?wd=aaa&rsv_spt=1#page\")\n        self.assertEqual(urlhandler.get_path(), \"/s?wd=aaa&rsv_spt=1#page\")\n\n    def test_get_path_2(self):\n        # Simple path with no query or fragment\n        urlhandler = URLHandler(\"http://example.com/index.html\")\n        self.assertEqual(urlhandler.get_path(), \"/index.html\")\n\n    def test_get_path_3(self):\n        # Path followed by a query, with no fragment\n        urlhandler = URLHandler(\"https://www.baidu.com/s?wd=aaa\")\n        self.assertEqual(urlhandler.get_path(), \"/s?wd=aaa\")\n\n    def test_get_path_4(self):\n        # Path followed by a fragment, with no query\n        urlhandler = URLHandler(\"https://docs.example.org/guide/start#intro\")\n        self.assertEqual(urlhandler.get_path(), \"/guide/start#intro\")\n\n    def test_get_path_5(self):\n        # Path is returned as a string and does not contain the scheme or host\n        urlhandler = URLHandler(\"https://www.baidu.com:8080/s?wd=aaa\")\n        path = urlhandler.get_path()\n        self.assertIsInstance(path, str)\n        self.assertEqual(path, \"/s?wd=aaa\")\n        self.assertNotIn(\"://\", path)\n        self.assertNotIn(\"www.baidu.com\", path)\n        self.assertNotIn(\"8080\", path)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2737,
+    "output_tokens": 1090,
+    "seconds": 4.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_query_params(unittest.TestCase):\n\n    def test_get_query_params_1(self):\n        # Example from the docstring: multiple parameters, fragment excluded from values\n        urlhandler = URLHandler(\"https://www.baidu.com/s?wd=aaa&rsv_spt=1#page\")\n        self.assertEqual(urlhandler.get_query_params(), {\"wd\": \"aaa\", \"rsv_spt\": \"1\"})\n\n    def test_get_query_params_2(self):\n        # Return value is a dict\n        urlhandler = URLHandler(\"https://www.baidu.com/s?wd=aaa&rsv_spt=1#page\")\n        self.assertIsInstance(urlhandler.get_query_params(), dict)\n\n    def test_get_query_params_3(self):\n        # Single request parameter is returned as a one-entry dict\n        urlhandler = URLHandler(\"https://www.example.com/search?q=hello\")\n        self.assertEqual(urlhandler.get_query_params(), {\"q\": \"hello\"})\n\n    def test_get_query_params_4(self):\n        # Fragment after '#' is not part of the parameter values\n        urlhandler = URLHandler(\"http://example.com/index.html?lang=en#top\")\n        self.assertEqual(urlhandler.get_query_params(), {\"lang\": \"en\"})\n\n    def test_get_query_params_5(self):\n        # Port in the host does not affect the request parameters\n        urlhandler = URLHandler(\"https://www.baidu.com:8080/s?wd=aaa\")\n        self.assertEqual(urlhandler.get_query_params(), {\"wd\": \"aaa\"})\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3288,
+    "output_tokens": 907,
+    "seconds": 3.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_fragment(unittest.TestCase):\n\n    def test_get_fragment_1(self):\n        # Example from the docstring\n        urlhandler = URLHandler(\"https://www.baidu.com/s?wd=aaa&rsv_spt=1#page\")\n        self.assertEqual(urlhandler.get_fragment(), \"page\")\n\n    def test_get_fragment_2(self):\n        # Fragment after a path with no query string\n        urlhandler = URLHandler(\"https://docs.example.org/guide/start#intro\")\n        self.assertEqual(urlhandler.get_fragment(), \"intro\")\n\n    def test_get_fragment_3(self):\n        # Fragment is returned without the '#' character\n        urlhandler = URLHandler(\"http://example.com/index.html?lang=en#top\")\n        fragment = urlhandler.get_fragment()\n        self.assertIsInstance(fragment, str)\n        self.assertEqual(fragment, \"top\")\n        self.assertNotIn(\"#\", fragment)\n\n    def test_get_fragment_4(self):\n        # Port in the host does not affect the fragment\n        urlhandler = URLHandler(\"https://www.baidu.com:8080/s?wd=aaa#results\")\n        self.assertEqual(urlhandler.get_fragment(), \"results\")\n\n    def test_get_fragment_5(self):\n        # Fragment includes everything after '#', including '/' characters\n        urlhandler = URLHandler(\"https://docs.example.org/guide/start#intro/part\")\n        self.assertEqual(urlhandler.get_fragment(), \"intro/part\")\n```"
+  }
+]

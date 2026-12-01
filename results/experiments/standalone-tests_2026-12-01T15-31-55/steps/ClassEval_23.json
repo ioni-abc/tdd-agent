@@ -1,0 +1,27 @@
+[
+  {
+    "method": "count",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "count_all",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "select",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "select_all",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_select",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

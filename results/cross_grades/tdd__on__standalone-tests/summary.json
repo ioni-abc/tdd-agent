@@ -1,0 +1,619 @@
+{
+  "code": "tdd_2026-11-19T14-38-58",
+  "tests": "standalone-tests_2026-12-01T15-31-55",
+  "classes": [
+    69,
+    100
+  ],
+  "methods": [
+    362,
+    410
+  ],
+  "tests_passed": [
+    1921,
+    2050
+  ],
+  "tasks_skipped": [],
+  "per_task": {
+    "ClassEval_0": {
+      "tests_passed": 19,
+      "tests_total": 20,
+      "methods_passed": 3,
+      "methods_total": 4
+    },
+    "ClassEval_1": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_2": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_3": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_4": {
+      "tests_passed": 30,
+      "tests_total": 30,
+      "methods_passed": 6,
+      "methods_total": 6
+    },
+    "ClassEval_5": {
+      "tests_passed": 5,
+      "tests_total": 10,
+      "methods_passed": 1,
+      "methods_total": 2
+    },
+    "ClassEval_6": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_7": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_8": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_9": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_10": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_11": {
+      "tests_passed": 19,
+      "tests_total": 20,
+      "methods_passed": 3,
+      "methods_total": 4
+    },
+    "ClassEval_12": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_13": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_14": {
+      "tests_passed": 6,
+      "tests_total": 30,
+      "methods_passed": 1,
+      "methods_total": 6
+    },
+    "ClassEval_15": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_16": {
+      "tests_passed": 14,
+      "tests_total": 15,
+      "methods_passed": 2,
+      "methods_total": 3
+    },
+    "ClassEval_17": {
+      "tests_passed": 26,
+      "tests_total": 30,
+      "methods_passed": 4,
+      "methods_total": 6
+    },
+    "ClassEval_18": {
+      "tests_passed": 35,
+      "tests_total": 35,
+      "methods_passed": 7,
+      "methods_total": 7
+    },
+    "ClassEval_19": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_20": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_21": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_22": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_23": {
+      "tests_passed": 23,
+      "tests_total": 25,
+      "methods_passed": 4,
+      "methods_total": 5
+    },
+    "ClassEval_24": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_25": {
+      "tests_passed": 13,
+      "tests_total": 15,
+      "methods_passed": 1,
+      "methods_total": 3
+    },
+    "ClassEval_26": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_27": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_28": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_29": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_30": {
+      "tests_passed": 30,
+      "tests_total": 30,
+      "methods_passed": 6,
+      "methods_total": 6
+    },
+    "ClassEval_31": {
+      "tests_passed": 0,
+      "tests_total": 20,
+      "methods_passed": 0,
+      "methods_total": 4
+    },
+    "ClassEval_32": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_33": {
+      "tests_passed": 23,
+      "tests_total": 25,
+      "methods_passed": 4,
+      "methods_total": 5
+    },
+    "ClassEval_34": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_35": {
+      "tests_passed": 19,
+      "tests_total": 20,
+      "methods_passed": 3,
+      "methods_total": 4
+    },
+    "ClassEval_36": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_37": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_38": {
+      "tests_passed": 13,
+      "tests_total": 15,
+      "methods_passed": 2,
+      "methods_total": 3
+    },
+    "ClassEval_39": {
+      "tests_passed": 28,
+      "tests_total": 30,
+      "methods_passed": 5,
+      "methods_total": 6
+    },
+    "ClassEval_40": {
+      "tests_passed": 14,
+      "tests_total": 15,
+      "methods_passed": 2,
+      "methods_total": 3
+    },
+    "ClassEval_41": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_42": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_43": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_44": {
+      "tests_passed": 14,
+      "tests_total": 15,
+      "methods_passed": 2,
+      "methods_total": 3
+    },
+    "ClassEval_45": {
+      "tests_passed": 23,
+      "tests_total": 25,
+      "methods_passed": 4,
+      "methods_total": 5
+    },
+    "ClassEval_46": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_47": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_48": {
+      "tests_passed": 10,
+      "tests_total": 15,
+      "methods_passed": 2,
+      "methods_total": 3
+    },
+    "ClassEval_49": {
+      "tests_passed": 30,
+      "tests_total": 30,
+      "methods_passed": 6,
+      "methods_total": 6
+    },
+    "ClassEval_50": {
+      "tests_passed": 14,
+      "tests_total": 15,
+      "methods_passed": 2,
+      "methods_total": 3
+    },
+    "ClassEval_51": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_52": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_53": {
+      "tests_passed": 7,
+      "tests_total": 10,
+      "methods_passed": 1,
+      "methods_total": 2
+    },
+    "ClassEval_54": {
+      "tests_passed": 23,
+      "tests_total": 25,
+      "methods_passed": 3,
+      "methods_total": 5
+    },
+    "ClassEval_55": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_56": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_57": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_58": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_59": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_60": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_61": {
+      "tests_passed": 37,
+      "tests_total": 40,
+      "methods_passed": 7,
+      "methods_total": 8
+    },
+    "ClassEval_62": {
+      "tests_passed": 12,
+      "tests_total": 15,
+      "methods_passed": 1,
+      "methods_total": 3
+    },
+    "ClassEval_63": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_64": {
+      "tests_passed": 30,
+      "tests_total": 30,
+      "methods_passed": 6,
+      "methods_total": 6
+    },
+    "ClassEval_65": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_66": {
+      "tests_passed": 10,
+      "tests_total": 10,
+      "methods_passed": 2,
+      "methods_total": 2
+    },
+    "ClassEval_67": {
+      "tests_passed": 13,
+      "tests_total": 15,
+      "methods_passed": 1,
+      "methods_total": 3
+    },
+    "ClassEval_68": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_69": {
+      "tests_passed": 5,
+      "tests_total": 10,
+      "methods_passed": 1,
+      "methods_total": 2
+    },
+    "ClassEval_70": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_71": {
+      "tests_passed": 13,
+      "tests_total": 15,
+      "methods_passed": 1,
+      "methods_total": 3
+    },
+    "ClassEval_72": {
+      "tests_passed": 50,
+      "tests_total": 50,
+      "methods_passed": 10,
+      "methods_total": 10
+    },
+    "ClassEval_73": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_74": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_75": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_76": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_77": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_78": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_79": {
+      "tests_passed": 30,
+      "tests_total": 30,
+      "methods_passed": 6,
+      "methods_total": 6
+    },
+    "ClassEval_80": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_81": {
+      "tests_passed": 30,
+      "tests_total": 35,
+      "methods_passed": 5,
+      "methods_total": 7
+    },
+    "ClassEval_82": {
+      "tests_passed": 35,
+      "tests_total": 35,
+      "methods_passed": 7,
+      "methods_total": 7
+    },
+    "ClassEval_83": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_84": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_85": {
+      "tests_passed": 33,
+      "tests_total": 35,
+      "methods_passed": 6,
+      "methods_total": 7
+    },
+    "ClassEval_86": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_87": {
+      "tests_passed": 35,
+      "tests_total": 35,
+      "methods_passed": 7,
+      "methods_total": 7
+    },
+    "ClassEval_88": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_89": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_90": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_91": {
+      "tests_passed": 15,
+      "tests_total": 15,
+      "methods_passed": 3,
+      "methods_total": 3
+    },
+    "ClassEval_92": {
+      "tests_passed": 0,
+      "tests_total": 20,
+      "methods_passed": 0,
+      "methods_total": 4
+    },
+    "ClassEval_93": {
+      "tests_passed": 19,
+      "tests_total": 20,
+      "methods_passed": 3,
+      "methods_total": 4
+    },
+    "ClassEval_94": {
+      "tests_passed": 25,
+      "tests_total": 25,
+      "methods_passed": 5,
+      "methods_total": 5
+    },
+    "ClassEval_95": {
+      "tests_passed": 30,
+      "tests_total": 30,
+      "methods_passed": 6,
+      "methods_total": 6
+    },
+    "ClassEval_96": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_97": {
+      "tests_passed": 9,
+      "tests_total": 10,
+      "methods_passed": 1,
+      "methods_total": 2
+    },
+    "ClassEval_98": {
+      "tests_passed": 20,
+      "tests_total": 20,
+      "methods_passed": 4,
+      "methods_total": 4
+    },
+    "ClassEval_99": {
+      "tests_passed": 17,
+      "tests_total": 20,
+      "methods_passed": 3,
+      "methods_total": 4
+    }
+  }
+}

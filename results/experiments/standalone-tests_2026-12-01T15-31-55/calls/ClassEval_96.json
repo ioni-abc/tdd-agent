@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1127,
+    "output_tokens": 771,
+    "seconds": 3.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_set_city(unittest.TestCase):\n\n    def test_set_city_1(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.set_city('Beijing')\n        self.assertEqual(weather_system.city, 'Beijing')\n\n    def test_set_city_2(self):\n        weather_system = WeatherSystem('New York')\n        result = weather_system.set_city('Beijing')\n        self.assertIsNone(result)\n\n    def test_set_city_3(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.set_city('Beijing')\n        self.assertNotEqual(weather_system.city, 'New York')\n        self.assertEqual(weather_system.city, 'Beijing')\n\n    def test_set_city_4(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.set_city('Beijing')\n        weather_system.set_city('Tokyo')\n        weather_system.set_city('Paris')\n        self.assertEqual(weather_system.city, 'Paris')\n\n    def test_set_city_5(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.set_city('S\u00e3o Paulo')\n        self.assertEqual(weather_system.city, 'S\u00e3o Paulo')\n        self.assertIsInstance(weather_system.city, str)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1613,
+    "output_tokens": 940,
+    "seconds": 3.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_celsius_to_fahrenheit(unittest.TestCase):\n\n    def test_celsius_to_fahrenheit_1(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 27\n        self.assertAlmostEqual(weather_system.celsius_to_fahrenheit(), 80.6)\n\n    def test_celsius_to_fahrenheit_2(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 0\n        self.assertAlmostEqual(weather_system.celsius_to_fahrenheit(), 32.0)\n\n    def test_celsius_to_fahrenheit_3(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 100\n        self.assertAlmostEqual(weather_system.celsius_to_fahrenheit(), 212.0)\n\n    def test_celsius_to_fahrenheit_4(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = -40\n        self.assertAlmostEqual(weather_system.celsius_to_fahrenheit(), -40.0)\n\n    def test_celsius_to_fahrenheit_5(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 20\n        result = weather_system.celsius_to_fahrenheit()\n        self.assertIsInstance(result, float)\n        self.assertAlmostEqual(result, 68.0)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2124,
+    "output_tokens": 821,
+    "seconds": 3.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_fahrenheit_to_celsius(unittest.TestCase):\n\n    def test_fahrenheit_to_celsius_1(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 80.6\n        self.assertAlmostEqual(weather_system.fahrenheit_to_celsius(), 27.0)\n\n    def test_fahrenheit_to_celsius_2(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 32\n        self.assertAlmostEqual(weather_system.fahrenheit_to_celsius(), 0.0)\n\n    def test_fahrenheit_to_celsius_3(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 212\n        self.assertAlmostEqual(weather_system.fahrenheit_to_celsius(), 100.0)\n\n    def test_fahrenheit_to_celsius_4(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = -40\n        self.assertAlmostEqual(weather_system.fahrenheit_to_celsius(), -40.0)\n\n    def test_fahrenheit_to_celsius_5(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.temperature = 68\n        result = weather_system.fahrenheit_to_celsius()\n        self.assertIsInstance(result, float)\n        self.assertAlmostEqual(result, 20.0)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2593,
+    "output_tokens": 1639,
+    "seconds": 11.6,
+    "reply": "```python\nimport unittest\n\nclass AgentTest_query(unittest.TestCase):\n\n    def test_query_1(self):\n        weather_system = WeatherSystem('New York')\n        weather_list = {\n            'New York': {'weather': 'sunny', 'temperature': 27, 'temperature units': 'celsius'},\n            'Beijing': {'weather': 'cloudy', 'temperature': 23, 'temperature units': 'celsius'}\n        }\n        self.assertEqual(weather_system.query(weather_list), (27, 'sunny'))\n\n    def test_query_2(self):\n        weather_system = WeatherSystem('New York')\n        weather_system.set_city('Beijing')\n        weather_list = {\n            'New York': {'weather': 'sunny', 'temperature': 27, 'temperature units': 'celsius'},\n            'Beijing': {'weather': 'cloudy', 'temperature': 23, 'temperature units': 'celsius'}\n        }\n        result = weather_system.query(weather_list)\n        self.assertIsInstance(result, tuple)\n        self.assertEqual(result, (23, 'cloudy'))\n\n    def test_query_3(self):\n        weather_system = WeatherSystem('New York')\n        weather_list = {\n            'New York': {'weather': 'sunny', 'temperature': 27, 'temperature units': 'celsius'},\n            'Beijing': {'weather': 'cloudy', 'temperature': 23, 'temperature units': 'celsius'}\n        }\n        temperature, weather = weather_system.query(weather_list, 'fahrenheit')\n        self.assertAlmostEqual(temperature, 80.6)\n        self.assertEqual(weather, 'sunny')\n\n    def test_query_4(self):\n        weather_system = WeatherSystem('New York')\n        weather_list = {\n            'New York': {'weather': 'sunny', 'temperature': 80.6, 'temperature units': 'fahrenheit'},\n            'Beijing': {'weather': 'cloudy', 'temperature': 73.4, 'temperature units': 'fahrenheit'}\n        }\n        temperature, weather = weather_system.query(weather_list)\n        self.assertAlmostEqual(temperature, 27.0)\n        self.assertEqual(weather, 'sunny')\n\n    def test_query_5(self):\n        weather_system = WeatherSystem('New York')\n        weather_list = {\n            'New York': {'weather': 'sunny', 'temperature': 27, 'temperature units': 'celsius'},\n            'Beijing': {'weather': 'cloudy', 'temperature': 23, 'temperature units': 'celsius'}\n        }\n        self.assertEqual(weather_system.query(weather_list, 'celsius'), (27, 'sunny'))\n        self.assertEqual(weather_system.query(weather_list, tmp_units='celsius'), (27, 'sunny'))\n```"
+  }
+]

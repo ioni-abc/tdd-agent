@@ -1,0 +1,17 @@
+[
+  {
+    "method": "is_valid",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_octets",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_binary",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

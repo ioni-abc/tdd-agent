@@ -1,0 +1,12 @@
+[
+  {
+    "method": "interpolate_1d",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "interpolate_2d",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1429,
+    "output_tokens": 947,
+    "seconds": 4.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_trans_two(unittest.TestCase):\n\n    def setUp(self):\n        self.formatter = NumberWordFormatter()\n\n    def test_trans_two_1(self):\n        # Spec example: trans_two(\"23\") -> \"TWENTY THREE\"\n        self.assertEqual(self.formatter.trans_two(\"23\"), \"TWENTY THREE\")\n\n    def test_trans_two_2(self):\n        # \"10\" maps to the first entry of the tens/teens words: \"TEN\"\n        self.assertEqual(self.formatter.trans_two(\"10\"), \"TEN\")\n\n    def test_trans_two_3(self):\n        # Teen numbers use the dedicated teen words: \"11\" -> \"ELEVEN\"\n        self.assertEqual(self.formatter.trans_two(\"11\"), \"ELEVEN\")\n\n    def test_trans_two_4(self):\n        # A round tens value with no units digit: \"20\" -> \"TWENTY\"\n        self.assertEqual(self.formatter.trans_two(\"20\"), \"TWENTY\")\n\n    def test_trans_two_5(self):\n        # Largest two-digit number combines tens and units: \"99\" -> \"NINETY NINE\"\n        self.assertEqual(self.formatter.trans_two(\"99\"), \"NINETY NINE\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1856,
+    "output_tokens": 1203,
+    "seconds": 6.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_trans_three(unittest.TestCase):\n\n    def setUp(self):\n        self.formatter = NumberWordFormatter()\n\n    def test_trans_three_1(self):\n        # Spec example: trans_three(\"123\") -> \"ONE HUNDRED AND TWENTY THREE\"\n        self.assertEqual(self.formatter.trans_three(\"123\"), \"ONE HUNDRED AND TWENTY THREE\")\n\n    def test_trans_three_2(self):\n        # Largest three-digit number: hundreds word, connector, then a two-digit tail\n        self.assertEqual(self.formatter.trans_three(\"999\"), \"NINE HUNDRED AND NINETY NINE\")\n\n    def test_trans_three_3(self):\n        # Teen tail after the hundreds connector: \"215\" -> \"TWO HUNDRED AND FIFTEEN\"\n        self.assertEqual(self.formatter.trans_three(\"215\"), \"TWO HUNDRED AND FIFTEEN\")\n\n    def test_trans_three_4(self):\n        # Units-only tail after the hundreds connector: \"407\" -> \"FOUR HUNDRED AND SEVEN\"\n        self.assertEqual(self.formatter.trans_three(\"407\"), \"FOUR HUNDRED AND SEVEN\")\n\n    def test_trans_three_5(self):\n        # Round tens tail: \"310\" -> \"THREE HUNDRED AND TEN\"\n        self.assertEqual(self.formatter.trans_three(\"310\"), \"THREE HUNDRED AND TEN\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2378,
+    "output_tokens": 778,
+    "seconds": 4.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_parse_more(unittest.TestCase):\n\n    def setUp(self):\n        self.formatter = NumberWordFormatter()\n\n    def test_parse_more_1(self):\n        # Spec example: parse_more(1) -> \"THOUSAND\"\n        self.assertEqual(self.formatter.parse_more(1), \"THOUSAND\")\n\n    def test_parse_more_2(self):\n        # Index 2 is the million magnitude: \"MILLION\"\n        self.assertEqual(self.formatter.parse_more(2), \"MILLION\")\n\n    def test_parse_more_3(self):\n        # Index 3 is the billion magnitude: \"BILLION\"\n        self.assertEqual(self.formatter.parse_more(3), \"BILLION\")\n\n    def test_parse_more_4(self):\n        # Index 0 has no magnitude word; the first entry of the word list is the empty string\n        self.assertEqual(self.formatter.parse_more(0), \"\")\n\n    def test_parse_more_5(self):\n        # The suffix is returned as a string\n        self.assertIsInstance(self.formatter.parse_more(2), str)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2751,
+    "output_tokens": 1320,
+    "seconds": 5.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_format_string(unittest.TestCase):\n\n    def setUp(self):\n        self.formatter = NumberWordFormatter()\n\n    def test_format_string_1(self):\n        # Spec example: format_string(\"123456\") -> the full English words form\n        self.assertEqual(\n            self.formatter.format_string(\"123456\"),\n            \"ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY\"\n        )\n\n    def test_format_string_2(self):\n        # The result is returned as a string\n        self.assertIsInstance(self.formatter.format_string(\"123456\"), str)\n\n    def test_format_string_3(self):\n        # The words format contains no digit characters\n        result = self.formatter.format_string(\"123456\")\n        self.assertFalse(any(ch.isdigit() for ch in result))\n\n    def test_format_string_4(self):\n        # The spec example output ends with the \"ONLY\" closing word\n        result = self.formatter.format_string(\"123456\")\n        self.assertTrue(result.endswith(\"ONLY\"))\n\n    def test_format_string_5(self):\n        # A seven-digit value uses the MILLION magnitude word from the spec's magnitude list\n        result = self.formatter.format_string(\"1000000\")\n        self.assertIn(\"MILLION\", result.split())\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3188,
+    "output_tokens": 940,
+    "seconds": 4.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_format(unittest.TestCase):\n\n    def setUp(self):\n        self.formatter = NumberWordFormatter()\n\n    def test_format_1(self):\n        # Spec example: format(123456) -> the full English words form\n        self.assertEqual(\n            self.formatter.format(123456),\n            \"ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY\"\n        )\n\n    def test_format_2(self):\n        # The result is returned as a string\n        self.assertIsInstance(self.formatter.format(123456), str)\n\n    def test_format_3(self):\n        # The words format contains no digit characters\n        result = self.formatter.format(123456)\n        self.assertFalse(any(ch.isdigit() for ch in result))\n\n    def test_format_4(self):\n        # The spec example output ends with the \"ONLY\" closing word\n        result = self.formatter.format(123456)\n        self.assertTrue(result.endswith(\"ONLY\"))\n\n    def test_format_5(self):\n        # The parameter is documented as int or float, so a float input must be accepted\n        # and still produce a string result\n        self.assertIsInstance(self.formatter.format(12.5), str)\n```"
+  }
+]

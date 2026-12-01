@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 939,
+    "output_tokens": 1122,
+    "seconds": 5.5,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_caesar_decipher(unittest.TestCase):\n\n    def test_caesar_decipher_1(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.caesar_decipher('ifmmp', 1), 'hello')\n\n    def test_caesar_decipher_2(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.caesar_decipher('khoor', 3), 'hello')\n\n    def test_caesar_decipher_3(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.caesar_decipher('abc', 0), 'abc')\n\n    def test_caesar_decipher_4(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.caesar_decipher('abc', 1), 'zab')\n\n    def test_caesar_decipher_5(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.caesar_decipher('IFMMP', 1), 'HELLO')\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1297,
+    "output_tokens": 1631,
+    "seconds": 7.4,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_vigenere_decipher(unittest.TestCase):\n\n    def test_vigenere_decipher_1(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.vigenere_decipher('ifmmp'), 'ybocl')\n\n    def test_vigenere_decipher_2(self):\n        d = DecryptionUtils('a')\n        self.assertEqual(d.vigenere_decipher('abc'), 'abc')\n\n    def test_vigenere_decipher_3(self):\n        d = DecryptionUtils('b')\n        self.assertEqual(d.vigenere_decipher('bcd'), 'abc')\n\n    def test_vigenere_decipher_4(self):\n        d = DecryptionUtils('ab')\n        self.assertEqual(d.vigenere_decipher('zzzz'), 'zyzy')\n\n    def test_vigenere_decipher_5(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.vigenere_decipher('ybocl'), 'oxqsh')\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1663,
+    "output_tokens": 2020,
+    "seconds": 8.4,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_rail_fence_decipher(unittest.TestCase):\n\n    def test_rail_fence_decipher_1(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.rail_fence_decipher('Hoo!el,Wrdl l', 3), 'Hello, World!')\n\n    def test_rail_fence_decipher_2(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.rail_fence_decipher('AEBDFCG', 3), 'ABCDEFG')\n\n    def test_rail_fence_decipher_3(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.rail_fence_decipher('HLOEL', 2), 'HELLO')\n\n    def test_rail_fence_decipher_4(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.rail_fence_decipher('AGBFHCEIDJ', 4), 'ABCDEFGHIJ')\n\n    def test_rail_fence_decipher_5(self):\n        d = DecryptionUtils('key')\n        self.assertEqual(d.rail_fence_decipher('AEIBDFHJLCGK', 3), 'ABCDEFGHIJKL')\n```"
+  }
+]

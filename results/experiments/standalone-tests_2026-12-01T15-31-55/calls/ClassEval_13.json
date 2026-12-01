@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 875,
+    "output_tokens": 1086,
+    "seconds": 4.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add_book(unittest.TestCase):\n\n    def test_add_book_1(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\")\n        self.assertEqual(bm.view_inventory(), {\"book1\": 1})\n\n    def test_add_book_2(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 5)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 5)\n        self.assertEqual(bm.view_inventory(), {\"book1\": 5})\n\n    def test_add_book_3(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 1)\n        bm.add_book(\"book2\", 1)\n        self.assertEqual(bm.view_inventory(), {\"book1\": 1, \"book2\": 1})\n\n    def test_add_book_4(self):\n        bm = BookManagement()\n        bm.add_book(\"book2\", 1)\n        bm.add_book(\"book1\", 1)\n        bm.add_book(\"book3\", 1)\n        self.assertEqual(list(bm.view_inventory().keys()), [\"book1\", \"book2\", \"book3\"])\n\n    def test_add_book_5(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 2)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 2)\n        self.assertEqual(bm.view_book_quantity(\"book3\"), 0)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1356,
+    "output_tokens": 1250,
+    "seconds": 5.7,
+    "reply": "```python\nclass AgentTest_remove_book(unittest.TestCase):\n\n    def test_remove_book_1(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 5)\n        bm.remove_book(\"book1\", 2)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 3)\n\n    def test_remove_book_2(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 2)\n        bm.remove_book(\"book1\", 2)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 0)\n\n    def test_remove_book_3(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 2)\n        bm.add_book(\"book2\", 3)\n        bm.remove_book(\"book1\", 1)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 1)\n        self.assertEqual(bm.view_book_quantity(\"book2\"), 3)\n\n    def test_remove_book_4(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 1)\n        with self.assertRaises(Exception):\n            bm.remove_book(\"book3\", 1)\n\n    def test_remove_book_5(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 2)\n        with self.assertRaises(Exception):\n            bm.remove_book(\"book1\", 3)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1819,
+    "output_tokens": 915,
+    "seconds": 4.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_view_inventory(unittest.TestCase):\n\n    def test_view_inventory_1(self):\n        bm = BookManagement()\n        self.assertEqual(bm.view_inventory(), {})\n\n    def test_view_inventory_2(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 1)\n        bm.add_book(\"book2\", 1)\n        self.assertEqual(bm.view_inventory(), {\"book1\": 1, \"book2\": 1})\n\n    def test_view_inventory_3(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 5)\n        self.assertEqual(bm.view_inventory(), {\"book1\": 5})\n\n    def test_view_inventory_4(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 5)\n        bm.remove_book(\"book1\", 2)\n        self.assertEqual(bm.view_inventory(), {\"book1\": 3})\n\n    def test_view_inventory_5(self):\n        bm = BookManagement()\n        bm.add_book(\"book3\", 1)\n        bm.add_book(\"book1\", 1)\n        bm.add_book(\"book2\", 1)\n        inventory = bm.view_inventory()\n        self.assertIsInstance(inventory, dict)\n        self.assertEqual(list(inventory.keys()), [\"book1\", \"book2\", \"book3\"])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2287,
+    "output_tokens": 968,
+    "seconds": 4.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_view_book_quantity(unittest.TestCase):\n\n    def test_view_book_quantity_1(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\")\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 1)\n\n    def test_view_book_quantity_2(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 5)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 5)\n\n    def test_view_book_quantity_3(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 1)\n        self.assertEqual(bm.view_book_quantity(\"book3\"), 0)\n\n    def test_view_book_quantity_4(self):\n        bm = BookManagement()\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 0)\n\n    def test_view_book_quantity_5(self):\n        bm = BookManagement()\n        bm.add_book(\"book1\", 2)\n        bm.add_book(\"book2\", 3)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 2)\n        self.assertEqual(bm.view_book_quantity(\"book2\"), 3)\n        bm.remove_book(\"book1\", 1)\n        self.assertEqual(bm.view_book_quantity(\"book1\"), 1)\n        self.assertEqual(bm.view_book_quantity(\"book2\"), 3)\n```"
+  }
+]

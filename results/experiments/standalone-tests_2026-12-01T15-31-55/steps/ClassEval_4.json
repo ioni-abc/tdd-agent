@@ -1,0 +1,32 @@
+[
+  {
+    "method": "add_student",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add_course_score",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_gpa",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_all_students_with_fail_course",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_course_average",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_top_student",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

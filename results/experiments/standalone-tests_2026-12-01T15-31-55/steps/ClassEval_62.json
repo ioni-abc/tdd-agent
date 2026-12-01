@@ -1,0 +1,17 @@
+[
+  {
+    "method": "construct_stop_word_list",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_stop_words",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

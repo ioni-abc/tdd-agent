@@ -1,0 +1,17 @@
+[
+  {
+    "method": "create_deck",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_hand_value",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_winner",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

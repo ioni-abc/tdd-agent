@@ -1,0 +1,22 @@
+[
+  {
+    "method": "add",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "subtract",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "multiply",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "divide",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

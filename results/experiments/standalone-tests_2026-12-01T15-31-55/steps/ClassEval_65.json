@@ -1,0 +1,27 @@
+[
+  {
+    "method": "trans_two",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "trans_three",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "parse_more",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "format_string",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "format",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "method": "median",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "mode",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "mean",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "correlation",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "correlation_matrix",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "standard_deviation",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "z_score",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

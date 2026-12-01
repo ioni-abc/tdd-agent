@@ -1,0 +1,52 @@
+[
+  {
+    "method": "match",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "findall",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "split",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "sub",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "generate_email_pattern",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "generate_phone_number_pattern",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "generate_split_sentences_pattern",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "split_sentences",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "validate_phone_number",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "extract_email",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

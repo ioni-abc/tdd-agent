@@ -1,0 +1,27 @@
+[
+  {
+    "method": "get_scheme",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_host",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_path",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_query_params",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_fragment",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

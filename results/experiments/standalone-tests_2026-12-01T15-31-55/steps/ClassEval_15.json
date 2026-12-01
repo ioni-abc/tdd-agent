@@ -1,0 +1,17 @@
+[
+  {
+    "method": "match_in_pattern",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "mismatch_in_text",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "bad_character_heuristic",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "method": "similarity",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "cosine_similarities",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "n_similarity",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "compute_idf_weight_dict",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

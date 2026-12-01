@@ -1,0 +1,27 @@
+[
+  {
+    "method": "read_text",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add_heading",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add_table",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_get_alignment_value",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "write_text",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

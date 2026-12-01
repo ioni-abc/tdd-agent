@@ -1,0 +1,18 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 735,
+    "output_tokens": 2450,
+    "seconds": 10.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_palindromic_length(unittest.TestCase):\n\n    def test_palindromic_length_1(self):\n        # Docstring example\n        manacher = Manacher('ababa')\n        self.assertEqual(manacher.palindromic_length(2, 1, 'a|b|a|b|a'), 2)\n\n    def test_palindromic_length_2(self):\n        # Expansion from the centre 'a' runs all the way to both ends of the string\n        manacher = Manacher('ababa')\n        self.assertEqual(manacher.palindromic_length(4, 1, 'a|b|a|b|a'), 4)\n\n    def test_palindromic_length_3(self):\n        # Expansion stops at a mismatch ('x' vs 'y') after three matching steps\n        manacher = Manacher('x|a|b|a|y')\n        self.assertEqual(manacher.palindromic_length(4, 1, 'x|a|b|a|y'), 3)\n\n    def test_palindromic_length_4(self):\n        # Immediate mismatch ('a' vs 'c') gives no palindromic expansion\n        manacher = Manacher('abc')\n        self.assertEqual(manacher.palindromic_length(1, 1, 'abc'), 0)\n\n    def test_palindromic_length_5(self):\n        # Expansion stops at the right boundary of the string\n        manacher = Manacher('ababa')\n        self.assertEqual(manacher.palindromic_length(6, 1, 'a|b|a|b|a'), 2)\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1242,
+    "output_tokens": 1058,
+    "seconds": 4.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_palindromic_string(unittest.TestCase):\n\n    def test_palindromic_string_1(self):\n        # Docstring example\n        manacher = Manacher('ababaxse')\n        self.assertEqual(manacher.palindromic_string(), 'ababa')\n\n    def test_palindromic_string_2(self):\n        # The whole input string is a palindrome\n        manacher = Manacher('racecar')\n        self.assertEqual(manacher.palindromic_string(), 'racecar')\n\n    def test_palindromic_string_3(self):\n        # Single character input is its own longest palindromic substring\n        manacher = Manacher('a')\n        self.assertEqual(manacher.palindromic_string(), 'a')\n\n    def test_palindromic_string_4(self):\n        # Even-length palindrome in the middle of the string, unique longest\n        manacher = Manacher('xyzzyqq')\n        self.assertEqual(manacher.palindromic_string(), 'yzzy')\n\n    def test_palindromic_string_5(self):\n        # Longer classic example with a single unique longest palindrome\n        manacher = Manacher('forgeeksskeegfor')\n        self.assertEqual(manacher.palindromic_string(), 'geeksskeeg')\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  }
+]

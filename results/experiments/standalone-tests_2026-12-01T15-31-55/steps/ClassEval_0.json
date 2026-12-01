@@ -1,0 +1,22 @@
+[
+  {
+    "method": "is_start_with",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_jwt_user",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "set_current_user_info_and_log",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "filter",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

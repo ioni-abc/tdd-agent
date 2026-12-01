@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1170,
+    "output_tokens": 701,
+    "seconds": 3.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add_user(unittest.TestCase):\n\n    def test_add_user_1(self):\n        chat = Chat()\n        self.assertTrue(chat.add_user('John'))\n\n    def test_add_user_2(self):\n        chat = Chat()\n        chat.add_user('John')\n        self.assertFalse(chat.add_user('John'))\n\n    def test_add_user_3(self):\n        chat = Chat()\n        chat.add_user('John')\n        self.assertIn('John', chat.users)\n        self.assertEqual(chat.users['John'], [])\n\n    def test_add_user_4(self):\n        chat = Chat()\n        self.assertTrue(chat.add_user('John'))\n        self.assertTrue(chat.add_user('Mary'))\n        self.assertIn('John', chat.users)\n        self.assertIn('Mary', chat.users)\n\n    def test_add_user_5(self):\n        chat = Chat()\n        chat.users = {'Mary': []}\n        self.assertFalse(chat.add_user('Mary'))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1521,
+    "output_tokens": 628,
+    "seconds": 2.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_remove_user(unittest.TestCase):\n\n    def test_remove_user_1(self):\n        chat = Chat()\n        chat.users = {'John': []}\n        self.assertTrue(chat.remove_user('John'))\n\n    def test_remove_user_2(self):\n        chat = Chat()\n        chat.users = {'John': []}\n        chat.remove_user('John')\n        self.assertFalse(chat.remove_user('John'))\n\n    def test_remove_user_3(self):\n        chat = Chat()\n        chat.users = {'John': []}\n        chat.remove_user('John')\n        self.assertNotIn('John', chat.users)\n\n    def test_remove_user_4(self):\n        chat = Chat()\n        chat.users = {'John': []}\n        self.assertFalse(chat.remove_user('Mary'))\n\n    def test_remove_user_5(self):\n        chat = Chat()\n        chat.users = {'John': [], 'Mary': []}\n        self.assertTrue(chat.remove_user('John'))\n        self.assertIn('Mary', chat.users)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1878,
+    "output_tokens": 1001,
+    "seconds": 4.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_send_message(unittest.TestCase):\n\n    def test_send_message_1(self):\n        chat = Chat()\n        chat.users = {'John': [], 'Mary': []}\n        self.assertTrue(chat.send_message('John', 'Mary', 'Hello'))\n\n    def test_send_message_2(self):\n        chat = Chat()\n        chat.users = {'John': []}\n        self.assertFalse(chat.send_message('John', 'Tom', 'Hello'))\n\n    def test_send_message_3(self):\n        chat = Chat()\n        chat.users = {'Mary': []}\n        self.assertFalse(chat.send_message('John', 'Mary', 'Hello'))\n\n    def test_send_message_4(self):\n        chat = Chat()\n        chat.users = {'Alice': []}\n        self.assertFalse(chat.send_message('John', 'Mary', 'Hello'))\n\n    def test_send_message_5(self):\n        chat = Chat()\n        chat.add_user('John')\n        chat.add_user('Mary')\n        chat.remove_user('Mary')\n        self.assertFalse(chat.send_message('John', 'Mary', 'Hi'))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2280,
+    "output_tokens": 1363,
+    "seconds": 5.5,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_messages(unittest.TestCase):\n\n    def test_get_messages_1(self):\n        chat = Chat()\n        chat.users = {'John': [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]}\n        self.assertEqual(\n            chat.get_messages('John'),\n            [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]\n        )\n\n    def test_get_messages_2(self):\n        chat = Chat()\n        chat.users = {'John': [\n            {'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'},\n            {'sender': 'John', 'receiver': 'Tom', 'message': 'Hi there', 'timestamp': '2023-01-02 10:30:00'},\n        ]}\n        result = chat.get_messages('John')\n        self.assertEqual(len(result), 2)\n        self.assertIn({'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}, result)\n        self.assertIn({'sender': 'John', 'receiver': 'Tom', 'message': 'Hi there', 'timestamp': '2023-01-02 10:30:00'}, result)\n\n    def test_get_messages_3(self):\n        chat = Chat()\n        chat.users = {'John': [], 'Mary': []}\n        self.assertEqual(chat.get_messages('John'), [])\n\n    def test_get_messages_4(self):\n        chat = Chat()\n        chat.users = {'John': [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]}\n        self.assertEqual(chat.get_messages('Mary'), [])\n\n    def test_get_messages_5(self):\n        chat = Chat()\n        chat.users = {'John': [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]}\n        result = chat.get_messages('John')\n        self.assertIsInstance(result, list)\n        self.assertEqual(len(result), 1)\n        self.assertIsInstance(result[0], dict)\n        self.assertEqual(set(result[0].keys()), {'sender', 'receiver', 'message', 'timestamp'})\n```"
+  }
+]

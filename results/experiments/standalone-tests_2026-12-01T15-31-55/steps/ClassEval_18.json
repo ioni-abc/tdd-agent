@@ -1,0 +1,37 @@
+[
+  {
+    "method": "__iter__",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "__len__",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_to_camel_case",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_convert_key",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "__getitem__",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "__setitem__",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "__delitem__",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1221,
+    "output_tokens": 1265,
+    "seconds": 7.6,
+    "reply": "```python\nimport itertools\nimport unittest\n\n\nclass AgentTest_select(unittest.TestCase):\n\n    def test_select_1(self):\n        ac = ArrangementCalculator([1, 2, 3, 4])\n        self.assertEqual(\n            ac.select(2),\n            [[1, 2], [1, 3], [1, 4], [2, 1], [2, 3], [2, 4],\n             [3, 1], [3, 2], [3, 4], [4, 1], [4, 2], [4, 3]]\n        )\n\n    def test_select_2(self):\n        datas = [1, 2, 3, 4, 5]\n        ac = ArrangementCalculator(datas)\n        result = ac.select(3)\n        self.assertEqual(len(result), ArrangementCalculator.count(5, 3))\n        self.assertEqual(result, [list(p) for p in itertools.permutations(datas, 3)])\n        for arrangement in result:\n            self.assertEqual(len(arrangement), 3)\n            self.assertEqual(len(set(arrangement)), 3)\n            self.assertTrue(set(arrangement).issubset(set(datas)))\n\n    def test_select_3(self):\n        datas = [1, 2, 3]\n        ac = ArrangementCalculator(datas)\n        result = ac.select()\n        self.assertEqual(len(result), ArrangementCalculator.factorial(3))\n        self.assertEqual(result, [list(p) for p in itertools.permutations(datas)])\n        for arrangement in result:\n            self.assertEqual(sorted(arrangement), sorted(datas))\n\n    def test_select_4(self):\n        ac = ArrangementCalculator([1, 2, 3])\n        self.assertEqual(ac.select(1), [[1], [2], [3]])\n\n    def test_select_5(self):\n        ac = ArrangementCalculator(['a', 'b', 'c'])\n        self.assertEqual(\n            ac.select(2),\n            [['a', 'b'], ['a', 'c'], ['b', 'a'], ['b', 'c'], ['c', 'a'], ['c', 'b']]\n        )\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1929,
+    "output_tokens": 1346,
+    "seconds": 5.4,
+    "reply": "```python\nimport itertools\nimport unittest\n\n\nclass AgentTest_select_all(unittest.TestCase):\n\n    def test_select_all_1(self):\n        ac = ArrangementCalculator([1, 2, 3])\n        self.assertEqual(\n            ac.select_all(),\n            [[1], [2], [3], [1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2],\n             [1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]\n        )\n\n    def test_select_all_2(self):\n        datas = [1, 2, 3, 4]\n        ac = ArrangementCalculator(datas)\n        result = ac.select_all()\n        self.assertEqual(len(result), ArrangementCalculator.count_all(4))\n        self.assertEqual(len(result), 64)\n        expected_count = sum(ArrangementCalculator.count(4, m) for m in range(1, 5))\n        self.assertEqual(len(result), expected_count)\n\n    def test_select_all_3(self):\n        datas = [1, 2, 3, 4]\n        ac = ArrangementCalculator(datas)\n        result = ac.select_all()\n        expected = []\n        for m in range(1, len(datas) + 1):\n            expected.extend([list(p) for p in itertools.permutations(datas, m)])\n        self.assertEqual(result, expected)\n\n    def test_select_all_4(self):\n        datas = ['x', 'y', 'z']\n        ac = ArrangementCalculator(datas)\n        result = ac.select_all()\n        self.assertEqual(len(result), ArrangementCalculator.count_all(len(datas)))\n        for arrangement in result:\n            self.assertGreaterEqual(len(arrangement), 1)\n            self.assertLessEqual(len(arrangement), len(datas))\n            self.assertEqual(len(set(arrangement)), len(arrangement))\n            self.assertTrue(set(arrangement).issubset(set(datas)))\n\n    def test_select_all_5(self):\n        ac = ArrangementCalculator(['a'])\n        self.assertEqual(ac.select_all(), [['a']])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2672,
+    "output_tokens": 974,
+    "seconds": 4.3,
+    "reply": "```python\nimport itertools\n\nimport unittest\n\nclass AgentTest_factorial(unittest.TestCase):\n\n    def test_factorial_1(self):\n        self.assertEqual(ArrangementCalculator.factorial(4), 24)\n\n    def test_factorial_2(self):\n        self.assertEqual(ArrangementCalculator.factorial(1), 1)\n        self.assertEqual(ArrangementCalculator.factorial(2), 2)\n        self.assertEqual(ArrangementCalculator.factorial(3), 6)\n\n    def test_factorial_3(self):\n        self.assertEqual(ArrangementCalculator.factorial(5), 120)\n        self.assertEqual(ArrangementCalculator.factorial(10), 3628800)\n\n    def test_factorial_4(self):\n        result = ArrangementCalculator.factorial(6)\n        self.assertIsInstance(result, int)\n        self.assertEqual(result, 720)\n\n    def test_factorial_5(self):\n        for n in range(1, 7):\n            self.assertEqual(\n                ArrangementCalculator.factorial(n),\n                len(list(itertools.permutations(range(n))))\n            )\n            self.assertEqual(\n                ArrangementCalculator.count(n),\n                ArrangementCalculator.factorial(n)\n            )\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3096,
+    "output_tokens": 1043,
+    "seconds": 4.5,
+    "reply": "```python\nimport itertools\n\nimport unittest\n\nclass AgentTest_count(unittest.TestCase):\n\n    def test_count_1(self):\n        self.assertEqual(ArrangementCalculator.count(5, 3), 60)\n\n    def test_count_2(self):\n        result = ArrangementCalculator.count(4)\n        self.assertIsInstance(result, int)\n        self.assertEqual(result, 24)\n        self.assertEqual(ArrangementCalculator.count(1), 1)\n        self.assertEqual(ArrangementCalculator.count(5), 120)\n\n    def test_count_3(self):\n        self.assertEqual(ArrangementCalculator.count(4, 4), 24)\n        self.assertEqual(ArrangementCalculator.count(3, 3), 6)\n        self.assertEqual(ArrangementCalculator.count(5, 5), ArrangementCalculator.factorial(5))\n\n    def test_count_4(self):\n        self.assertEqual(ArrangementCalculator.count(4, 1), 4)\n        self.assertEqual(ArrangementCalculator.count(4, 2), 12)\n        self.assertEqual(ArrangementCalculator.count(4, 3), 24)\n\n    def test_count_5(self):\n        for n in range(1, 7):\n            for m in range(1, n + 1):\n                self.assertEqual(\n                    ArrangementCalculator.count(n, m),\n                    len(list(itertools.permutations(range(n), m)))\n                )\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3594,
+    "output_tokens": 922,
+    "seconds": 3.8,
+    "reply": "```python\nimport itertools\n\nimport unittest\n\nclass AgentTest_count_all(unittest.TestCase):\n\n    def test_count_all_1(self):\n        self.assertEqual(ArrangementCalculator.count_all(4), 64)\n\n    def test_count_all_2(self):\n        self.assertEqual(ArrangementCalculator.count_all(1), 1)\n        self.assertEqual(ArrangementCalculator.count_all(2), 4)\n        self.assertEqual(ArrangementCalculator.count_all(3), 15)\n\n    def test_count_all_3(self):\n        for n in range(1, 7):\n            expected = sum(ArrangementCalculator.count(n, m) for m in range(1, n + 1))\n            self.assertEqual(ArrangementCalculator.count_all(n), expected)\n\n    def test_count_all_4(self):\n        for n in range(1, 7):\n            expected = sum(\n                len(list(itertools.permutations(range(n), m)))\n                for m in range(1, n + 1)\n            )\n            self.assertEqual(ArrangementCalculator.count_all(n), expected)\n\n    def test_count_all_5(self):\n        result = ArrangementCalculator.count_all(5)\n        self.assertIsInstance(result, int)\n        self.assertEqual(result, 325)\n```"
+  }
+]

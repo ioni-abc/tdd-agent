@@ -1,0 +1,27 @@
+[
+  {
+    "method": "insert_coin",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "purchase_item",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "restock_item",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add_item",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "display_items",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

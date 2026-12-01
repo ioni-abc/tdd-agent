@@ -1,0 +1,12 @@
+[
+  {
+    "method": "is_hex_char",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "replace",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

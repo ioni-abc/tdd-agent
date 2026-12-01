@@ -1,0 +1,32 @@
+[
+  {
+    "method": "is_operator",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "compare",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "prepare",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_calculate",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "transform",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

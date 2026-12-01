@@ -1,0 +1,12 @@
+[
+  {
+    "method": "palindromic_length",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "palindromic_string",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

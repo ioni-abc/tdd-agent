@@ -1,0 +1,17 @@
+[
+  {
+    "method": "calculate_word_frequency",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process_data",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

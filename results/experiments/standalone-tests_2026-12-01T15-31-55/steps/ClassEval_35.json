@@ -1,0 +1,22 @@
+[
+  {
+    "method": "find_blank",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "move",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_possible_moves",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "solve",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

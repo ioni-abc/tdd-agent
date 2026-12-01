@@ -1,0 +1,42 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1093,
+    "output_tokens": 881,
+    "seconds": 3.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add_white_list(unittest.TestCase):\n\n    def test_add_white_list_1(self):\n        server = Server()\n        result = server.add_white_list(88)\n        self.assertEqual(result, [88])\n\n    def test_add_white_list_2(self):\n        server = Server()\n        server.add_white_list(88)\n        result = server.add_white_list(66)\n        self.assertCountEqual(result, [88, 66])\n        self.assertEqual(len(result), 2)\n\n    def test_add_white_list_3(self):\n        server = Server()\n        server.add_white_list(88)\n        result = server.add_white_list(88)\n        self.assertIs(result, False)\n\n    def test_add_white_list_4(self):\n        server = Server()\n        server.add_white_list(88)\n        server.add_white_list(88)\n        self.assertEqual(server.white_list, [88])\n\n    def test_add_white_list_5(self):\n        server = Server()\n        server.add_white_list(88)\n        server.add_white_list(66)\n        result = server.add_white_list(66)\n        self.assertIs(result, False)\n        self.assertCountEqual(server.white_list, [88, 66])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1480,
+    "output_tokens": 766,
+    "seconds": 3.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_del_white_list(unittest.TestCase):\n\n    def test_del_white_list_1(self):\n        server = Server()\n        server.add_white_list(88)\n        result = server.del_white_list(88)\n        self.assertEqual(result, [])\n\n    def test_del_white_list_2(self):\n        server = Server()\n        server.add_white_list(88)\n        server.add_white_list(66)\n        result = server.del_white_list(88)\n        self.assertEqual(result, [66])\n        self.assertEqual(server.white_list, [66])\n\n    def test_del_white_list_3(self):\n        server = Server()\n        result = server.del_white_list(88)\n        self.assertIs(result, False)\n\n    def test_del_white_list_4(self):\n        server = Server()\n        server.add_white_list(88)\n        result = server.del_white_list(66)\n        self.assertIs(result, False)\n        self.assertEqual(server.white_list, [88])\n\n    def test_del_white_list_5(self):\n        server = Server()\n        server.add_white_list(88)\n        server.del_white_list(88)\n        result = server.del_white_list(88)\n        self.assertIs(result, False)\n        self.assertEqual(server.white_list, [])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1872,
+    "output_tokens": 874,
+    "seconds": 4.0,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_recv(unittest.TestCase):\n\n    def test_recv_1(self):\n        server = Server()\n        server.add_white_list(88)\n        result = server.recv({\"addr\": 88, \"content\": \"abc\"})\n        self.assertEqual(result, \"abc\")\n\n    def test_recv_2(self):\n        server = Server()\n        server.add_white_list(88)\n        result = server.recv({\"addr\": 66, \"content\": \"abc\"})\n        self.assertIs(result, False)\n\n    def test_recv_3(self):\n        server = Server()\n        result = server.recv({\"addr\": 88, \"content\": \"abc\"})\n        self.assertIs(result, False)\n\n    def test_recv_4(self):\n        server = Server()\n        server.add_white_list(88)\n        server.del_white_list(88)\n        result = server.recv({\"addr\": 88, \"content\": \"abc\"})\n        self.assertIs(result, False)\n\n    def test_recv_5(self):\n        server = Server()\n        server.add_white_list(88)\n        server.add_white_list(66)\n        result = server.recv({\"addr\": 66, \"content\": \"XYZ\"})\n        self.assertEqual(result, \"XYZ\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2255,
+    "output_tokens": 1208,
+    "seconds": 5.3,
+    "reply": "```python\nclass AgentTest_send(unittest.TestCase):\n\n    def test_send_1(self):\n        server = Server()\n        result = server.send({\"addr\": 66, \"content\": \"ABC\"})\n        self.assertIsNone(result)\n\n    def test_send_2(self):\n        server = Server()\n        server.send({\"addr\": 66, \"content\": \"ABC\"})\n        self.assertEqual(server.send_struct, {\"addr\": 66, \"content\": \"ABC\"})\n\n    def test_send_3(self):\n        server = Server()\n        server.send({\"addr\": 66, \"content\": \"ABC\"})\n        result = server.show(\"send\")\n        self.assertEqual(result, {\"addr\": 66, \"content\": \"ABC\"})\n\n    def test_send_4(self):\n        server = Server()\n        server.send({\"addr\": 66, \"content\": \"ABC\"})\n        server.send({\"addr\": 88, \"content\": \"XYZ\"})\n        self.assertEqual(server.send_struct, {\"addr\": 88, \"content\": \"XYZ\"})\n\n    def test_send_5(self):\n        server = Server()\n        self.assertEqual(server.send_struct, {})\n        server.send({\"addr\": 66, \"content\": \"ABC\"})\n        self.assertNotEqual(server.send_struct, {})\n        self.assertEqual(server.send_struct[\"addr\"], 66)\n        self.assertEqual(server.send_struct[\"content\"], \"ABC\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2709,
+    "output_tokens": 931,
+    "seconds": 4.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_show(unittest.TestCase):\n\n    def test_show_1(self):\n        server = Server()\n        server.send({\"addr\": 66, \"content\": \"ABC\"})\n        result = server.show(\"send\")\n        self.assertEqual(result, {\"addr\": 66, \"content\": \"ABC\"})\n\n    def test_show_2(self):\n        server = Server()\n        server.send({\"addr\": 66, \"content\": \"ABC\"})\n        server.send({\"addr\": 88, \"content\": \"XYZ\"})\n        result = server.show(\"send\")\n        self.assertEqual(result, {\"addr\": 88, \"content\": \"XYZ\"})\n\n    def test_show_3(self):\n        server = Server()\n        result = server.show(\"receive\")\n        self.assertEqual(result, {})\n\n    def test_show_4(self):\n        server = Server()\n        server.send({\"addr\": 66, \"content\": \"ABC\"})\n        result = server.show(\"unknown\")\n        self.assertIs(result, False)\n\n    def test_show_5(self):\n        server = Server()\n        result = server.show(\"send\")\n        self.assertEqual(result, {})\n```"
+  }
+]

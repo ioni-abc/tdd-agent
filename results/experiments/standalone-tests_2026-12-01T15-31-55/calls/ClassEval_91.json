@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 852,
+    "output_tokens": 829,
+    "seconds": 3.5,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_fix_path(unittest.TestCase):\n\n    def test_fix_path_1(self):\n        # Docstring example: leading and trailing slashes are removed.\n        self.assertEqual(UrlPath.fix_path('/foo/bar/'), 'foo/bar')\n\n    def test_fix_path_2(self):\n        # Only a leading slash is present.\n        self.assertEqual(UrlPath.fix_path('/foo/bar'), 'foo/bar')\n\n    def test_fix_path_3(self):\n        # Only a trailing slash is present.\n        self.assertEqual(UrlPath.fix_path('foo/bar/'), 'foo/bar')\n\n    def test_fix_path_4(self):\n        # No leading or trailing slashes, so the path is returned unchanged.\n        self.assertEqual(UrlPath.fix_path('foo/bar'), 'foo/bar')\n\n    def test_fix_path_5(self):\n        # Internal slashes between segments are preserved; only the outer ones are removed.\n        self.assertEqual(UrlPath.fix_path('/a/b/c/'), 'a/b/c')\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1224,
+    "output_tokens": 1096,
+    "seconds": 5.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add(unittest.TestCase):\n\n    def test_add_1(self):\n        # Docstring example: adding 'foo' then 'bar' gives ['foo', 'bar'].\n        url_path = UrlPath()\n        url_path.add('foo')\n        url_path.add('bar')\n        self.assertEqual(url_path.segments, ['foo', 'bar'])\n\n    def test_add_2(self):\n        # A single segment added to a fresh UrlPath becomes the only entry.\n        url_path = UrlPath()\n        url_path.add('foo')\n        self.assertEqual(url_path.segments, ['foo'])\n\n    def test_add_3(self):\n        # Segments are appended in the order they are added.\n        url_path = UrlPath()\n        url_path.add('a')\n        url_path.add('b')\n        url_path.add('c')\n        self.assertEqual(url_path.segments, ['a', 'b', 'c'])\n\n    def test_add_4(self):\n        # Each call to add increases the number of segments by exactly one.\n        url_path = UrlPath()\n        self.assertEqual(len(url_path.segments), 0)\n        url_path.add('foo')\n        self.assertEqual(len(url_path.segments), 1)\n        url_path.add('bar')\n        self.assertEqual(len(url_path.segments), 2)\n\n    def test_add_5(self):\n        # Each UrlPath instance keeps its own list of segments.\n        first = UrlPath()\n        second = UrlPath()\n        first.add('foo')\n        self.assertEqual(first.segments, ['foo'])\n        self.assertEqual(second.segments, [])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1774,
+    "output_tokens": 1033,
+    "seconds": 4.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_parse(unittest.TestCase):\n\n    def test_parse_1(self):\n        # Docstring example: leading and trailing slashes are dropped and the rest split into segments.\n        url_path = UrlPath()\n        url_path.parse('/foo/bar/', 'utf-8')\n        self.assertEqual(url_path.segments, ['foo', 'bar'])\n\n    def test_parse_2(self):\n        # Only a trailing slash is present.\n        url_path = UrlPath()\n        url_path.parse('foo/bar/', 'utf-8')\n        self.assertEqual(url_path.segments, ['foo', 'bar'])\n\n    def test_parse_3(self):\n        # Only a leading slash is present.\n        url_path = UrlPath()\n        url_path.parse('/foo/bar', 'utf-8')\n        self.assertEqual(url_path.segments, ['foo', 'bar'])\n\n    def test_parse_4(self):\n        # A path with no slashes yields a single segment.\n        url_path = UrlPath()\n        url_path.parse('foo', 'utf-8')\n        self.assertEqual(url_path.segments, ['foo'])\n\n    def test_parse_5(self):\n        # Several segments are kept in their original order.\n        url_path = UrlPath()\n        url_path.parse('/a/b/c/', 'utf-8')\n        self.assertEqual(url_path.segments, ['a', 'b', 'c'])\n```"
+  }
+]

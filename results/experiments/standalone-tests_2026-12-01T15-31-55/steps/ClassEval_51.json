@@ -1,0 +1,12 @@
+[
+  {
+    "method": "kappa",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "fleiss_kappa",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

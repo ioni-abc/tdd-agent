@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 828,
+    "output_tokens": 778,
+    "seconds": 4.0,
+    "reply": "```python\nimport unittest\n\nfrom typing import Any\n\n\nclass AgentTest__validate_name(unittest.TestCase):\n\n    def _make_person(self) -> PersonRequest:\n        return PersonRequest(\"Alice\", \"Woman\", \"12345678901\")\n\n    def test__validate_name_1(self):\n        person = self._make_person()\n        self.assertIsNone(person._validate_name(\"\"))\n\n    def test__validate_name_2(self):\n        person = self._make_person()\n        name = \"A\" * 34\n        self.assertIsNone(person._validate_name(name))\n\n    def test__validate_name_3(self):\n        person = self._make_person()\n        name = \"B\" * 33\n        self.assertEqual(person._validate_name(name), name)\n\n    def test__validate_name_4(self):\n        person = self._make_person()\n        name = \"Alice Smith\"\n        self.assertEqual(person._validate_name(name), \"Alice Smith\")\n\n    def test__validate_name_5(self):\n        person = self._make_person()\n        self.assertEqual(person._validate_name(\"X\"), \"X\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1173,
+    "output_tokens": 745,
+    "seconds": 5.3,
+    "reply": "```python\nclass AgentTest__validate_sex(unittest.TestCase):\n\n    def _make_person(self) -> PersonRequest:\n        return PersonRequest(\"Alice\", \"Woman\", \"12345678901\")\n\n    def test__validate_sex_1(self):\n        person = self._make_person()\n        self.assertEqual(person._validate_sex(\"Man\"), \"Man\")\n\n    def test__validate_sex_2(self):\n        person = self._make_person()\n        self.assertEqual(person._validate_sex(\"Woman\"), \"Woman\")\n\n    def test__validate_sex_3(self):\n        person = self._make_person()\n        self.assertEqual(person._validate_sex(\"UGM\"), \"UGM\")\n\n    def test__validate_sex_4(self):\n        person = self._make_person()\n        self.assertIsNone(person._validate_sex(\"\"))\n\n    def test__validate_sex_5(self):\n        person = self._make_person()\n        self.assertIsNone(person._validate_sex(\"Other\"))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1507,
+    "output_tokens": 634,
+    "seconds": 2.7,
+    "reply": "```python\nimport unittest\n\nfrom typing import Any\n\nclass AgentTest__validate_phoneNumber(unittest.TestCase):\n\n    def _make_person(self) -> PersonRequest:\n        return PersonRequest(\"Alice\", \"Woman\", \"12345678901\")\n\n    def test__validate_phoneNumber_1(self):\n        person = self._make_person()\n        self.assertIsNone(person._validate_phoneNumber(\"\"))\n\n    def test__validate_phoneNumber_2(self):\n        person = self._make_person()\n        self.assertIsNone(person._validate_phoneNumber(\"1234567890\"))\n\n    def test__validate_phoneNumber_3(self):\n        person = self._make_person()\n        self.assertIsNone(person._validate_phoneNumber(\"123456789012\"))\n\n    def test__validate_phoneNumber_4(self):\n        person = self._make_person()\n        self.assertEqual(person._validate_phoneNumber(\"12345678901\"), \"12345678901\")\n\n    def test__validate_phoneNumber_5(self):\n        person = self._make_person()\n        self.assertIsNone(person._validate_phoneNumber(\"1234567890A\"))\n```"
+  }
+]

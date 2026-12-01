@@ -1,0 +1,22 @@
+[
+  {
+    "method": "set_city",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "celsius_to_fahrenheit",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "fahrenheit_to_celsius",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "query",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

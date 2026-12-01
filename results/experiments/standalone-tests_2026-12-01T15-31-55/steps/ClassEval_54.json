@@ -1,0 +1,27 @@
+[
+  {
+    "method": "create_board",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "has_path",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_valid_move",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_icons",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_game_over",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "method": "clear_expr",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_balanced_brackets",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

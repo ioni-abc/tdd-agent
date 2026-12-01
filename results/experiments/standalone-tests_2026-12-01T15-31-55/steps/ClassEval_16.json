@@ -1,0 +1,17 @@
+[
+  {
+    "method": "precedence",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "apply_operator",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

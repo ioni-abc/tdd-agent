@@ -1,0 +1,37 @@
+[
+  {
+    "method": "get_current_time",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_current_date",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add_seconds",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "string_to_datetime",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "datetime_to_string",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_minutes",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_format_time",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

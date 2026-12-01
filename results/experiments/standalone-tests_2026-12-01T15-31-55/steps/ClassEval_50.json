@@ -1,0 +1,17 @@
+[
+  {
+    "method": "read_json",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "write_json",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process_json",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

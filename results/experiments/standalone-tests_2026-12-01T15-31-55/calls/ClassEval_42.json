@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1755,
+    "output_tokens": 1541,
+    "seconds": 12.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_book_room(unittest.TestCase):\n\n    def test_book_room_1(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n\n    def test_book_room_2(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n        self.assertEqual(hotel.book_room('single', 5, 'guest 1'), 4)\n\n    def test_book_room_3(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 4, 'guest 1'), 'Success!')\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n        self.assertFalse(hotel.book_room('single', 1, 'guest 1'))\n\n    def test_book_room_4(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertFalse(hotel.book_room('triple', 1, 'guest 1'))\n\n    def test_book_room_5(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n        self.assertEqual(hotel.book_room('single', 4, 'guest 1'), 'Success!')\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2320,
+    "output_tokens": 1864,
+    "seconds": 7.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_check_in(unittest.TestCase):\n\n    def test_check_in_1(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n        self.assertFalse(hotel.check_in('single', 2, 'guest 1'))\n\n    def test_check_in_2(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n        self.assertIsNone(hotel.check_in('single', 1, 'guest 1'))\n        self.assertEqual(hotel.booked_rooms, {'single': {}})\n\n    def test_check_in_3(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 3, 'guest 1'), 'Success!')\n        hotel.check_in('single', 1, 'guest 1')\n        self.assertEqual(hotel.booked_rooms['single']['guest 1'], 2)\n\n    def test_check_in_4(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n        self.assertFalse(hotel.check_in('double', 1, 'guest 1'))\n\n    def test_check_in_5(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 1, 'guest 1'), 'Success!')\n        self.assertEqual(hotel.book_room('single', 2, 'guest 2'), 'Success!')\n        hotel.check_in('single', 1, 'guest 1')\n        self.assertEqual(hotel.booked_rooms['single'], {'guest 2': 2})\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3021,
+    "output_tokens": 1344,
+    "seconds": 5.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_check_out(unittest.TestCase):\n\n    def test_check_out_1(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        hotel.check_out('single', 2)\n        self.assertEqual(hotel.available_rooms, {'single': 7, 'double': 3})\n\n    def test_check_out_2(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertIsNone(hotel.check_out('single', 2))\n\n    def test_check_out_3(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        hotel.check_out('single', 2)\n        hotel.check_out('triple', 2)\n        self.assertEqual(hotel.available_rooms, {'single': 7, 'double': 3, 'triple': 2})\n\n    def test_check_out_4(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        hotel.check_out('single', 2)\n        hotel.check_out('single', 1)\n        self.assertEqual(hotel.get_available_rooms('single'), 8)\n\n    def test_check_out_5(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        hotel.check_out('single', 2)\n        self.assertEqual(hotel.get_available_rooms('double'), 3)\n        self.assertEqual(hotel.get_available_rooms('single'), 7)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3558,
+    "output_tokens": 932,
+    "seconds": 3.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_available_rooms(unittest.TestCase):\n\n    def test_get_available_rooms_1(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        result = hotel.get_available_rooms('single')\n        self.assertEqual(result, 5)\n        self.assertIsInstance(result, int)\n\n    def test_get_available_rooms_2(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.get_available_rooms('double'), 3)\n\n    def test_get_available_rooms_3(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        self.assertEqual(hotel.book_room('single', 2, 'guest 1'), 'Success!')\n        self.assertEqual(hotel.get_available_rooms('single'), 3)\n\n    def test_get_available_rooms_4(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        hotel.check_out('single', 2)\n        self.assertEqual(hotel.get_available_rooms('single'), 7)\n\n    def test_get_available_rooms_5(self):\n        hotel = Hotel('peace hotel', {'single': 5, 'double': 3})\n        hotel.check_out('triple', 2)\n        self.assertEqual(hotel.get_available_rooms('triple'), 2)\n```"
+  }
+]

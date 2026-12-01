@@ -1,0 +1,42 @@
+[
+  {
+    "method": "play",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add_song",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "stop",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_song",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "switch_song",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "previous_song",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "set_volume",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "shuffle",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "method": "total",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "due",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "FidelityPromo",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "BulkItemPromo",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "LargeOrderPromo",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

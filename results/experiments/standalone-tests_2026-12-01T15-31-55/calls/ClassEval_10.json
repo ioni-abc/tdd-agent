@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 988,
+    "output_tokens": 1439,
+    "seconds": 6.5,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_clean_non_binary_chars(unittest.TestCase):\n\n    def test_clean_non_binary_chars_1(self):\n        bdp = BinaryDataProcessor(\"01101000daf3e4r01100101011011000110110001101111\")\n        bdp.clean_non_binary_chars()\n        self.assertEqual(bdp.binary_string, '0110100001100101011011000110110001101111')\n\n    def test_clean_non_binary_chars_2(self):\n        bdp = BinaryDataProcessor(\"0110\")\n        bdp.binary_string = \"1 0\\n1\\t0 2 3 9 x\"\n        bdp.clean_non_binary_chars()\n        self.assertEqual(bdp.binary_string, \"1010\")\n\n    def test_clean_non_binary_chars_3(self):\n        bdp = BinaryDataProcessor(\"0110\")\n        bdp.binary_string = \"abc xyz 234 !@#\"\n        bdp.clean_non_binary_chars()\n        self.assertEqual(bdp.binary_string, \"\")\n\n    def test_clean_non_binary_chars_4(self):\n        bdp = BinaryDataProcessor(\"\")\n        bdp.clean_non_binary_chars()\n        self.assertEqual(bdp.binary_string, \"\")\n\n    def test_clean_non_binary_chars_5(self):\n        bdp = BinaryDataProcessor(\"0110100001100101011011000110110001101111\")\n        bdp.clean_non_binary_chars()\n        self.assertEqual(bdp.binary_string, \"0110100001100101011011000110110001101111\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1515,
+    "output_tokens": 1377,
+    "seconds": 5.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_calculate_binary_info(unittest.TestCase):\n\n    def test_calculate_binary_info_1(self):\n        bdp = BinaryDataProcessor(\"0110100001100101011011000110110001101111\")\n        info = bdp.calculate_binary_info()\n        self.assertEqual(set(info.keys()), {'Zeroes', 'Ones', 'Bit length'})\n        self.assertAlmostEqual(info['Zeroes'], 0.475)\n        self.assertAlmostEqual(info['Ones'], 0.525)\n        self.assertEqual(info['Bit length'], 40)\n\n    def test_calculate_binary_info_2(self):\n        bdp = BinaryDataProcessor(\"0000\")\n        info = bdp.calculate_binary_info()\n        self.assertAlmostEqual(info['Zeroes'], 1.0)\n        self.assertAlmostEqual(info['Ones'], 0.0)\n        self.assertEqual(info['Bit length'], 4)\n\n    def test_calculate_binary_info_3(self):\n        bdp = BinaryDataProcessor(\"1111\")\n        info = bdp.calculate_binary_info()\n        self.assertAlmostEqual(info['Zeroes'], 0.0)\n        self.assertAlmostEqual(info['Ones'], 1.0)\n        self.assertEqual(info['Bit length'], 4)\n\n    def test_calculate_binary_info_4(self):\n        bdp = BinaryDataProcessor(\"1\")\n        info = bdp.calculate_binary_info()\n        self.assertAlmostEqual(info['Zeroes'], 0.0)\n        self.assertAlmostEqual(info['Ones'], 1.0)\n        self.assertEqual(info['Bit length'], 1)\n\n    def test_calculate_binary_info_5(self):\n        bdp = BinaryDataProcessor(\"01ab10\")\n        info = bdp.calculate_binary_info()\n        self.assertAlmostEqual(info['Zeroes'], 0.5)\n        self.assertAlmostEqual(info['Ones'], 0.5)\n        self.assertEqual(info['Bit length'], 4)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2249,
+    "output_tokens": 971,
+    "seconds": 4.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_convert_to_ascii(unittest.TestCase):\n\n    def test_convert_to_ascii_1(self):\n        bdp = BinaryDataProcessor(\"0110100001100101011011000110110001101111\")\n        self.assertEqual(bdp.convert_to_ascii(), 'hello')\n\n    def test_convert_to_ascii_2(self):\n        bdp = BinaryDataProcessor(\"01000001\")\n        self.assertEqual(bdp.convert_to_ascii(), 'A')\n\n    def test_convert_to_ascii_3(self):\n        bdp = BinaryDataProcessor(\"0100100001101001\")\n        self.assertEqual(bdp.convert_to_ascii(), 'Hi')\n\n    def test_convert_to_ascii_4(self):\n        bdp = BinaryDataProcessor(\"01101000daf3e4r01100101011011000110110001101111\")\n        self.assertEqual(bdp.convert_to_ascii(), 'hello')\n\n    def test_convert_to_ascii_5(self):\n        bdp = BinaryDataProcessor(\"0010000000110000\")\n        result = bdp.convert_to_ascii()\n        self.assertIsInstance(result, str)\n        self.assertEqual(result, ' 0')\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2675,
+    "output_tokens": 1148,
+    "seconds": 5.0,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_convert_to_utf8(unittest.TestCase):\n\n    def test_convert_to_utf8_1(self):\n        bdp = BinaryDataProcessor(\"0110100001100101011011000110110001101111\")\n        self.assertEqual(bdp.convert_to_utf8(), 'hello')\n\n    def test_convert_to_utf8_2(self):\n        bdp = BinaryDataProcessor(\"01000001\")\n        result = bdp.convert_to_utf8()\n        self.assertIsInstance(result, str)\n        self.assertEqual(result, 'A')\n\n    def test_convert_to_utf8_3(self):\n        # '\u00e9' (U+00E9) is encoded in UTF-8 as the two bytes 0xC3 0xA9\n        bdp = BinaryDataProcessor(\"1100001110101001\")\n        self.assertEqual(bdp.convert_to_utf8(), '\u00e9')\n\n    def test_convert_to_utf8_4(self):\n        # Non 0/1 characters and whitespace are removed before conversion\n        bdp = BinaryDataProcessor(\"0110 1000 0110 0101 xyz 0110 1100 0110 1100 0110 1111\")\n        self.assertEqual(bdp.convert_to_utf8(), 'hello')\n\n    def test_convert_to_utf8_5(self):\n        # '\u20ac' (U+20AC) is encoded in UTF-8 as the three bytes 0xE2 0x82 0xAC\n        bdp = BinaryDataProcessor(\"111000101000001010101100\")\n        self.assertEqual(bdp.convert_to_utf8(), '\u20ac')\n```"
+  }
+]

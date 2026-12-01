@@ -1,0 +1,22 @@
+[
+  {
+    "method": "read_zip_file",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "extract_all",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "extract_file",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "create_zip_file",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

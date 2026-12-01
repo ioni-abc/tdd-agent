@@ -1,0 +1,17 @@
+[
+  {
+    "method": "add_dish",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_total",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "checkout",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

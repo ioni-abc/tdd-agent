@@ -1,0 +1,18 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 660,
+    "output_tokens": 1229,
+    "seconds": 5.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add_word(unittest.TestCase):\n\n    def test_add_word_1(self):\n        longest_word = LongestWord()\n        longest_word.add_word('A')\n        self.assertEqual(longest_word.word_list, ['A'])\n\n    def test_add_word_2(self):\n        longest_word = LongestWord()\n        longest_word.add_word('A')\n        longest_word.add_word('aM')\n        longest_word.add_word('student')\n        self.assertEqual(longest_word.word_list, ['A', 'aM', 'student'])\n\n    def test_add_word_3(self):\n        longest_word = LongestWord()\n        longest_word.add_word('am')\n        longest_word.add_word('am')\n        self.assertEqual(longest_word.word_list, ['am', 'am'])\n        self.assertEqual(len(longest_word.word_list), 2)\n\n    def test_add_word_4(self):\n        longest_word = LongestWord()\n        longest_word.add_word('aM')\n        self.assertIn('aM', longest_word.word_list)\n        self.assertNotIn('am', longest_word.word_list)\n        self.assertNotIn('AM', longest_word.word_list)\n\n    def test_add_word_5(self):\n        longest_word = LongestWord()\n        longest_word.add_word('A')\n        self.assertEqual(len(longest_word.word_list), 1)\n        longest_word.add_word('aM')\n        self.assertEqual(len(longest_word.word_list), 2)\n        self.assertEqual(longest_word.word_list[0], 'A')\n        self.assertEqual(longest_word.word_list[1], 'aM')\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1222,
+    "output_tokens": 1059,
+    "seconds": 4.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_find_longest_word(unittest.TestCase):\n\n    def test_find_longest_word_1(self):\n        longest_word = LongestWord()\n        longest_word.add_word('A')\n        longest_word.add_word('aM')\n        self.assertEqual(longest_word.find_longest_word('I am a student.'), 'a')\n\n    def test_find_longest_word_2(self):\n        longest_word = LongestWord()\n        self.assertEqual(longest_word.find_longest_word('I am a student.'), '')\n\n    def test_find_longest_word_3(self):\n        longest_word = LongestWord()\n        longest_word.add_word('am')\n        self.assertEqual(longest_word.find_longest_word('I AM here'), '')\n\n    def test_find_longest_word_4(self):\n        longest_word = LongestWord()\n        longest_word.add_word('hello')\n        longest_word.add_word('world')\n        self.assertEqual(longest_word.find_longest_word('Hello, world!'), 'world')\n\n    def test_find_longest_word_5(self):\n        longest_word = LongestWord()\n        longest_word.add_word('cat')\n        longest_word.add_word('catalog')\n        longest_word.add_word('dog')\n        self.assertEqual(\n            longest_word.find_longest_word('The catalog has a cat and a dog.'),\n            'catalog'\n        )\n```"
+  }
+]

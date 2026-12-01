@@ -1,0 +1,17 @@
+[
+  {
+    "method": "init_game",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_win",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "move",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "method": "deposit",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "withdraw",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "view_balance",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "transfer",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "method": "calculate_circle_area",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_sphere_area",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_cylinder_area",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_sector_area",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_annulus_area",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

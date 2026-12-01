@@ -1,0 +1,22 @@
+[
+  {
+    "method": "create_student_table",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "insert_student",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "search_student_by_name",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "delete_student_by_name",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

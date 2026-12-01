@@ -1,0 +1,18 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1090,
+    "output_tokens": 818,
+    "seconds": 4.0,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_text2int(unittest.TestCase):\n\n    def setUp(self):\n        self.w2n = Words2Numbers()\n\n    def test_text2int_1(self):\n        # Example given in the text2int docstring\n        self.assertEqual(self.w2n.text2int(\"thirty-two\"), \"32\")\n\n    def test_text2int_2(self):\n        # Base unit word converts to its digit string\n        self.assertEqual(self.w2n.text2int(\"zero\"), \"0\")\n\n    def test_text2int_3(self):\n        # Teen word from the units list\n        self.assertEqual(self.w2n.text2int(\"nineteen\"), \"19\")\n\n    def test_text2int_4(self):\n        # Tens word on its own\n        self.assertEqual(self.w2n.text2int(\"forty\"), \"40\")\n\n    def test_text2int_5(self):\n        # Hundreds scale combined with a unit and the \"and\" connector\n        self.assertEqual(self.w2n.text2int(\"one hundred and five\"), \"105\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1435,
+    "output_tokens": 815,
+    "seconds": 3.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_is_valid_input(unittest.TestCase):\n\n    def setUp(self):\n        self.w2n = Words2Numbers()\n\n    def test_is_valid_input_1(self):\n        # Example given in the is_valid_input docstring\n        self.assertFalse(self.w2n.is_valid_input(\"thirty-two\"))\n\n    def test_is_valid_input_2(self):\n        # Multi-word number using only valid number words and the \"and\" connector\n        self.assertTrue(self.w2n.is_valid_input(\"one hundred and five\"))\n\n    def test_is_valid_input_3(self):\n        # A single base unit word is a valid number word\n        self.assertTrue(self.w2n.is_valid_input(\"zero\"))\n\n    def test_is_valid_input_4(self):\n        # A word that is not a number word at all is invalid\n        self.assertFalse(self.w2n.is_valid_input(\"banana\"))\n\n    def test_is_valid_input_5(self):\n        # Valid number words mixed with a non-number word make the input invalid\n        self.assertFalse(self.w2n.is_valid_input(\"one hundred apples\"))\n```"
+  }
+]

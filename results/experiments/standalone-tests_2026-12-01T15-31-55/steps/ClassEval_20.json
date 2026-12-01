@@ -1,0 +1,22 @@
+[
+  {
+    "method": "add_user",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_user",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "send_message",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_messages",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "method": "get_BMI",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "condition_judge",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_calorie_intake",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

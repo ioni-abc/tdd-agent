@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 921,
+    "output_tokens": 930,
+    "seconds": 4.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_is_valid_ipv4(unittest.TestCase):\n\n    def test_is_valid_ipv4_1(self):\n        self.assertTrue(IpUtil.is_valid_ipv4('192.168.0.123'))\n\n    def test_is_valid_ipv4_2(self):\n        self.assertFalse(IpUtil.is_valid_ipv4('256.0.0.0'))\n\n    def test_is_valid_ipv4_3(self):\n        self.assertTrue(IpUtil.is_valid_ipv4('110.242.68.3'))\n\n    def test_is_valid_ipv4_4(self):\n        self.assertFalse(IpUtil.is_valid_ipv4('2001:0db8:85a3:0000:0000:8a2e:0370:7334'))\n\n    def test_is_valid_ipv4_5(self):\n        self.assertTrue(IpUtil.is_valid_ipv4('255.255.255.255'))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1243,
+    "output_tokens": 886,
+    "seconds": 4.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_is_valid_ipv6(unittest.TestCase):\n\n    def test_is_valid_ipv6_1(self):\n        self.assertTrue(IpUtil.is_valid_ipv6('2001:0db8:85a3:0000:0000:8a2e:0370:7334'))\n\n    def test_is_valid_ipv6_2(self):\n        self.assertFalse(IpUtil.is_valid_ipv6('2001:0db8:85a3:::8a2e:0370:7334'))\n\n    def test_is_valid_ipv6_3(self):\n        self.assertFalse(IpUtil.is_valid_ipv6('192.168.0.123'))\n\n    def test_is_valid_ipv6_4(self):\n        self.assertFalse(IpUtil.is_valid_ipv6(''))\n\n    def test_is_valid_ipv6_5(self):\n        self.assertFalse(IpUtil.is_valid_ipv6('2001:0db8:85a3:0000:0000:8a2e:0370:733g'))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1577,
+    "output_tokens": 1408,
+    "seconds": 8.6,
+    "reply": "```python\nimport socket\n\n\nclass AgentTest_get_hostname(unittest.TestCase):\n\n    def test_get_hostname_1(self):\n        self.assertEqual(IpUtil.get_hostname('110.242.68.3'), 'www.baidu.com')\n\n    def test_get_hostname_2(self):\n        self.assertIsInstance(IpUtil.get_hostname('110.242.68.3'), str)\n\n    def test_get_hostname_3(self):\n        self.assertIsInstance(IpUtil.get_hostname('10.0.0.1'), str)\n\n    def test_get_hostname_4(self):\n        hostname = IpUtil.get_hostname('110.242.68.3')\n        self.assertTrue(len(hostname) > 0)\n\n    def test_get_hostname_5(self):\n        try:\n            expected = socket.gethostbyaddr('110.242.68.3')[0]\n        except socket.herror:\n            self.skipTest('Reverse DNS lookup unavailable')\n        self.assertEqual(IpUtil.get_hostname('110.242.68.3'), expected)\n```"
+  }
+]

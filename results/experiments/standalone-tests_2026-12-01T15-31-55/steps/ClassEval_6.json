@@ -1,0 +1,12 @@
+[
+  {
+    "method": "setNum",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

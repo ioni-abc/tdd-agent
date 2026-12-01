@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 988,
+    "output_tokens": 1116,
+    "seconds": 4.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_precedence(unittest.TestCase):\n\n    def setUp(self):\n        self.calculator = Calculator()\n\n    def test_precedence_1(self):\n        # Example from the docstring: precedence('+') returns 1\n        self.assertEqual(self.calculator.precedence('+'), 1)\n\n    def test_precedence_2(self):\n        # Example from the docstring: precedence('^') returns 3\n        self.assertEqual(self.calculator.precedence('^'), 3)\n\n    def test_precedence_3(self):\n        # '/' and '*' have a greater priority than '+' and '-'\n        add = self.calculator.precedence('+')\n        subtract = self.calculator.precedence('-')\n        multiply = self.calculator.precedence('*')\n        divide = self.calculator.precedence('/')\n        self.assertGreater(multiply, add)\n        self.assertGreater(multiply, subtract)\n        self.assertGreater(divide, add)\n        self.assertGreater(divide, subtract)\n\n    def test_precedence_4(self):\n        # '^' has a greater priority than '/' and '*'\n        power = self.calculator.precedence('^')\n        multiply = self.calculator.precedence('*')\n        divide = self.calculator.precedence('/')\n        self.assertGreater(power, multiply)\n        self.assertGreater(power, divide)\n\n    def test_precedence_5(self):\n        # Operators other than + - * / ^ have no priority: return 0 (an int)\n        for operator in ['%', '(', ')', 'x', '']:\n            result = self.calculator.precedence(operator)\n            self.assertEqual(result, 0)\n            self.assertIsInstance(result, int)\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1563,
+    "output_tokens": 1898,
+    "seconds": 8.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_apply_operator(unittest.TestCase):\n\n    def setUp(self):\n        self.calculator = Calculator()\n\n    def test_apply_operator_1(self):\n        # Example from the docstring\n        result = self.calculator.apply_operator([1, 2, 3], ['+', '-'])\n        self.assertEqual(result, ([1, -1], ['-']))\n\n    def test_apply_operator_2(self):\n        # '+' applied to the two numbers at the top of the operand stack: 2 + 3 = 5\n        operand_stack, _ = self.calculator.apply_operator([1, 2, 3], ['+'])\n        self.assertEqual(operand_stack, [1, 5])\n\n    def test_apply_operator_3(self):\n        # '*' applied to the two numbers at the top of the operand stack: 2 * 3 = 6\n        operand_stack, _ = self.calculator.apply_operator([1, 2, 3], ['*'])\n        self.assertEqual(operand_stack, [1, 6])\n\n    def test_apply_operator_4(self):\n        # '/' applied to the two numbers at the top of the operand stack: 8 / 2 = 4\n        operand_stack, _ = self.calculator.apply_operator([1, 8, 2], ['/'])\n        self.assertEqual(operand_stack, [1, 4])\n\n    def test_apply_operator_5(self):\n        # '^' applied to the two numbers at the top of the operand stack: 2 ^ 3 = 8\n        operand_stack, _ = self.calculator.apply_operator([2, 3], ['^'])\n        self.assertEqual(operand_stack, [8])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2110,
+    "output_tokens": 1259,
+    "seconds": 7.1,
+    "reply": "```python\nclass AgentTest_calculate(unittest.TestCase):\n\n    def setUp(self):\n        self.calculator = Calculator()\n\n    def test_calculate_1(self):\n        # Example from the docstring: calculate('1+2-3') returns 0.0\n        self.assertEqual(self.calculator.calculate('1+2-3'), 0.0)\n\n    def test_calculate_2(self):\n        # '*' has a higher priority than '+', so 2+3*4 = 2+12 = 14\n        self.assertEqual(self.calculator.calculate('2+3*4'), 14)\n\n    def test_calculate_3(self):\n        # '^' has a higher priority than '*', so 2*3^2 = 2*9 = 18\n        self.assertEqual(self.calculator.calculate('2*3^2'), 18)\n\n    def test_calculate_4(self):\n        # Division of two numbers and multi-digit operands: 10/4 = 2.5\n        self.assertEqual(self.calculator.calculate('10/4'), 2.5)\n\n    def test_calculate_5(self):\n        # Unsuccessful evaluations return None: division by zero and an invalid token\n        self.assertIsNone(self.calculator.calculate('1/0'))\n        self.assertIsNone(self.calculator.calculate('2+x'))\n```"
+  }
+]

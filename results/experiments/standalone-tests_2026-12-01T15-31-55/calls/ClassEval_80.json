@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1153,
+    "output_tokens": 885,
+    "seconds": 3.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_select(unittest.TestCase):\n\n    def test_select_1(self):\n        # Example from the docstring: columns and a single where condition\n        result = SQLQueryBuilder.select('table1', columns=[\"col1\", \"col2\"], where={\"age\": 15})\n        self.assertEqual(result, \"SELECT col1, col2 FROM table1 WHERE age='15'\")\n\n    def test_select_2(self):\n        # Default columns is '*' and default where is None, so no WHERE clause\n        result = SQLQueryBuilder.select('table1')\n        self.assertEqual(result, \"SELECT * FROM table1\")\n\n    def test_select_3(self):\n        # A list of columns with no where condition\n        result = SQLQueryBuilder.select('table1', columns=[\"col1\", \"col2\"])\n        self.assertEqual(result, \"SELECT col1, col2 FROM table1\")\n\n    def test_select_4(self):\n        # Multiple where conditions are joined with AND, and each value is quoted\n        result = SQLQueryBuilder.select('table1', where={'name': 'Test', 'age': 14})\n        self.assertEqual(result, \"SELECT * FROM table1 WHERE name='Test' AND age='14'\")\n\n    def test_select_5(self):\n        # Explicit where=None with a column list produces no WHERE clause\n        result = SQLQueryBuilder.select('table1', columns=['name'], where=None)\n        self.assertEqual(result, \"SELECT name FROM table1\")\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1656,
+    "output_tokens": 1039,
+    "seconds": 4.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_insert(unittest.TestCase):\n\n    def test_insert_1(self):\n        # Example from the docstring: multiple columns, string and integer values\n        result = SQLQueryBuilder.insert('table1', {'name': 'Test', 'age': 14})\n        self.assertEqual(result, \"INSERT INTO table1 (name, age) VALUES ('Test', '14')\")\n\n    def test_insert_2(self):\n        # A single key/value pair produces a single column and a single quoted value\n        result = SQLQueryBuilder.insert('table1', {'name': 'Test'})\n        self.assertEqual(result, \"INSERT INTO table1 (name) VALUES ('Test')\")\n\n    def test_insert_3(self):\n        # Column order and value order follow the order of the data dict\n        result = SQLQueryBuilder.insert('table1', {'age': 14, 'name': 'Test'})\n        self.assertEqual(result, \"INSERT INTO table1 (age, name) VALUES ('14', 'Test')\")\n\n    def test_insert_4(self):\n        # The table name is taken from the parameter; integer values are quoted as strings\n        result = SQLQueryBuilder.insert('users', {'email': 'a@b.com', 'active': 1})\n        self.assertEqual(result, \"INSERT INTO users (email, active) VALUES ('a@b.com', '1')\")\n\n    def test_insert_5(self):\n        # Every value is quoted, including zero, and each column keeps its own value\n        result = SQLQueryBuilder.insert('table1', {'score': 0, 'level': 3, 'title': 'Admin'})\n        self.assertEqual(result, \"INSERT INTO table1 (score, level, title) VALUES ('0', '3', 'Admin')\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2252,
+    "output_tokens": 1128,
+    "seconds": 4.7,
+    "reply": "```python\nclass AgentTest_delete(unittest.TestCase):\n\n    def test_delete_1(self):\n        # Example from the docstring: two where conditions joined with AND, values quoted\n        result = SQLQueryBuilder.delete('table1', {'name': 'Test', 'age': 14})\n        self.assertEqual(result, \"DELETE FROM table1 WHERE name='Test' AND age='14'\")\n\n    def test_delete_2(self):\n        # A single where condition produces a WHERE clause with no AND\n        result = SQLQueryBuilder.delete('table1', {'age': 15})\n        self.assertEqual(result, \"DELETE FROM table1 WHERE age='15'\")\n\n    def test_delete_3(self):\n        # The table name is taken from the parameter\n        result = SQLQueryBuilder.delete('users', {'email': 'a@b.com'})\n        self.assertEqual(result, \"DELETE FROM users WHERE email='a@b.com'\")\n\n    def test_delete_4(self):\n        # Conditions keep the order of the where dict\n        result = SQLQueryBuilder.delete('table1', {'age': 14, 'name': 'Test'})\n        self.assertEqual(result, \"DELETE FROM table1 WHERE age='14' AND name='Test'\")\n\n    def test_delete_5(self):\n        # Three conditions are all joined with AND, and zero is quoted as a string\n        result = SQLQueryBuilder.delete('table1', {'score': 0, 'level': 3, 'title': 'Admin'})\n        self.assertEqual(result, \"DELETE FROM table1 WHERE score='0' AND level='3' AND title='Admin'\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2803,
+    "output_tokens": 1011,
+    "seconds": 4.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_update(unittest.TestCase):\n\n    def test_update_1(self):\n        # Example from the docstring: two SET assignments and one where condition\n        result = SQLQueryBuilder.update('table1', {'name': 'Test2', 'age': 15}, where={'name': 'Test'})\n        self.assertEqual(result, \"UPDATE table1 SET name='Test2', age='15' WHERE name='Test'\")\n\n    def test_update_2(self):\n        # Without a where argument (default None), no WHERE clause is produced\n        result = SQLQueryBuilder.update('table1', {'name': 'Test2'})\n        self.assertEqual(result, \"UPDATE table1 SET name='Test2'\")\n\n    def test_update_3(self):\n        # Multiple where conditions are joined with AND, and each value is quoted\n        result = SQLQueryBuilder.update('table1', {'name': 'Test2'}, where={'name': 'Test', 'age': 14})\n        self.assertEqual(result, \"UPDATE table1 SET name='Test2' WHERE name='Test' AND age='14'\")\n\n    def test_update_4(self):\n        # The table name is taken from the parameter; integer values are quoted as strings\n        result = SQLQueryBuilder.update('users', {'active': 1}, where={'id': 7})\n        self.assertEqual(result, \"UPDATE users SET active='1' WHERE id='7'\")\n\n    def test_update_5(self):\n        # SET assignments keep the order of the data dict; zero is quoted as a string\n        result = SQLQueryBuilder.update('table1', {'score': 0, 'level': 3, 'title': 'Admin'}, where={'title': 'Guest'})\n        self.assertEqual(result, \"UPDATE table1 SET score='0', level='3', title='Admin' WHERE title='Guest'\")\n```"
+  }
+]

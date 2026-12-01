@@ -1,0 +1,22 @@
+[
+  {
+    "method": "read_file_as_json",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "read_file",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "write_file",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process_file",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

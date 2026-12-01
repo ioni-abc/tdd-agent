@@ -1,0 +1,58 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1204,
+    "output_tokens": 1443,
+    "seconds": 6.6,
+    "reply": "```python\nimport unittest\nimport re\nimport datetime\n\n\nclass AgentTest_get_current_time(unittest.TestCase):\n\n    def test_get_current_time_1(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_current_time()\n        self.assertIsInstance(result, str)\n\n    def test_get_current_time_2(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_current_time()\n        self.assertRegex(result, r'^\\d{2}:\\d{2}:\\d{2}$')\n\n    def test_get_current_time_3(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_current_time()\n        parsed = datetime.datetime.strptime(result, '%H:%M:%S')\n        self.assertIsInstance(parsed, datetime.datetime)\n\n    def test_get_current_time_4(self):\n        timeutils = TimeUtils()\n        before = datetime.datetime.now().replace(microsecond=0).time()\n        result = timeutils.get_current_time()\n        after = datetime.datetime.now().time()\n        returned = datetime.datetime.strptime(result, '%H:%M:%S').time()\n        self.assertLessEqual(before, returned)\n        self.assertLessEqual(returned, after)\n\n    def test_get_current_time_5(self):\n        timeutils = TimeUtils()\n        first = datetime.datetime.strptime(timeutils.get_current_time(), '%H:%M:%S').time()\n        second = datetime.datetime.strptime(timeutils.get_current_time(), '%H:%M:%S').time()\n        self.assertLessEqual(first, second)\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1752,
+    "output_tokens": 1041,
+    "seconds": 4.2,
+    "reply": "```python\nimport unittest\n\n\nimport unittest\n\nimport re\n\nimport datetime\n\nclass AgentTest_get_current_date(unittest.TestCase):\n\n    def test_get_current_date_1(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_current_date()\n        self.assertIsInstance(result, str)\n\n    def test_get_current_date_2(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_current_date()\n        self.assertRegex(result, r'^\\d{4}-\\d{2}-\\d{2}$')\n\n    def test_get_current_date_3(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_current_date()\n        parsed = datetime.datetime.strptime(result, '%Y-%m-%d')\n        self.assertIsInstance(parsed, datetime.datetime)\n\n    def test_get_current_date_4(self):\n        timeutils = TimeUtils()\n        before = datetime.datetime.now().date()\n        result = timeutils.get_current_date()\n        after = datetime.datetime.now().date()\n        returned = datetime.datetime.strptime(result, '%Y-%m-%d').date()\n        self.assertLessEqual(before, returned)\n        self.assertLessEqual(returned, after)\n\n    def test_get_current_date_5(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_current_date()\n        parsed = datetime.datetime.strptime(result, '%Y-%m-%d')\n        self.assertEqual(parsed.strftime('%Y-%m-%d'), result)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2278,
+    "output_tokens": 1960,
+    "seconds": 8.9,
+    "reply": "```python\nimport unittest\n\nimport re\n\nimport datetime\n\nclass AgentTest_add_seconds(unittest.TestCase):\n\n    def _allowed_results(self, before, after, seconds):\n        # Every HH:MM:SS string that add_seconds(seconds) may legitimately return\n        # when called at some moment between `before` and `after`.\n        allowed = set()\n        cur = before.replace(microsecond=0)\n        end = after.replace(microsecond=0)\n        while cur <= end:\n            allowed.add((cur + datetime.timedelta(seconds=seconds)).strftime('%H:%M:%S'))\n            cur += datetime.timedelta(seconds=1)\n        return allowed\n\n    def test_add_seconds_1(self):\n        timeutils = TimeUtils()\n        result = timeutils.add_seconds(600)\n        self.assertIsInstance(result, str)\n\n    def test_add_seconds_2(self):\n        timeutils = TimeUtils()\n        result = timeutils.add_seconds(600)\n        self.assertRegex(result, r'^\\d{2}:\\d{2}:\\d{2}$')\n\n    def test_add_seconds_3(self):\n        timeutils = TimeUtils()\n        before = datetime.datetime.now()\n        result = timeutils.add_seconds(0)\n        after = datetime.datetime.now()\n        allowed = self._allowed_results(before, after, 0)\n        self.assertIn(result, allowed)\n\n    def test_add_seconds_4(self):\n        timeutils = TimeUtils()\n        before = datetime.datetime.now()\n        result = timeutils.add_seconds(600)\n        after = datetime.datetime.now()\n        allowed = self._allowed_results(before, after, 600)\n        self.assertIn(result, allowed)\n\n    def test_add_seconds_5(self):\n        timeutils = TimeUtils()\n        before = datetime.datetime.now()\n        result = timeutils.add_seconds(3661)\n        after = datetime.datetime.now()\n        allowed = self._allowed_results(before, after, 3661)\n        self.assertIn(result, allowed)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2984,
+    "output_tokens": 1115,
+    "seconds": 4.5,
+    "reply": "```python\nimport datetime\n\n\nclass AgentTest_string_to_datetime(unittest.TestCase):\n\n    def test_string_to_datetime_1(self):\n        timeutils = TimeUtils()\n        result = timeutils.string_to_datetime(\"2001-7-18 1:1:1\")\n        self.assertIsInstance(result, datetime.datetime)\n\n    def test_string_to_datetime_2(self):\n        timeutils = TimeUtils()\n        result = timeutils.string_to_datetime(\"2001-7-18 1:1:1\")\n        self.assertEqual(result, datetime.datetime(2001, 7, 18, 1, 1, 1))\n\n    def test_string_to_datetime_3(self):\n        timeutils = TimeUtils()\n        result = timeutils.string_to_datetime(\"2001-07-18 01:01:01\")\n        self.assertEqual(result, datetime.datetime(2001, 7, 18, 1, 1, 1))\n\n    def test_string_to_datetime_4(self):\n        timeutils = TimeUtils()\n        result = timeutils.string_to_datetime(\"2023-06-14 19:30:03\")\n        self.assertEqual(result, datetime.datetime(2023, 6, 14, 19, 30, 3))\n\n    def test_string_to_datetime_5(self):\n        timeutils = TimeUtils()\n        result = timeutils.string_to_datetime(\"1999-12-31 23:59:59\")\n        self.assertEqual(result.year, 1999)\n        self.assertEqual(result.month, 12)\n        self.assertEqual(result.day, 31)\n        self.assertEqual(result.hour, 23)\n        self.assertEqual(result.minute, 59)\n        self.assertEqual(result.second, 59)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3560,
+    "output_tokens": 1320,
+    "seconds": 5.6,
+    "reply": "```python\nimport datetime\nimport re\nimport unittest\n\n\nclass AgentTest_datetime_to_string(unittest.TestCase):\n\n    def test_datetime_to_string_1(self):\n        timeutils = TimeUtils()\n        result = timeutils.datetime_to_string(datetime.datetime(2023, 6, 14, 19, 30, 3))\n        self.assertIsInstance(result, str)\n\n    def test_datetime_to_string_2(self):\n        timeutils = TimeUtils()\n        result = timeutils.datetime_to_string(datetime.datetime(2023, 6, 14, 19, 30, 3))\n        self.assertEqual(result, \"2023-06-14 19:30:03\")\n\n    def test_datetime_to_string_3(self):\n        timeutils = TimeUtils()\n        result = timeutils.datetime_to_string(datetime.datetime(2001, 7, 18, 1, 1, 1))\n        self.assertEqual(result, \"2001-07-18 01:01:01\")\n\n    def test_datetime_to_string_4(self):\n        timeutils = TimeUtils()\n        result = timeutils.datetime_to_string(datetime.datetime(2000, 1, 1, 0, 0, 0))\n        self.assertEqual(result, \"2000-01-01 00:00:00\")\n\n    def test_datetime_to_string_5(self):\n        timeutils = TimeUtils()\n        result = timeutils.datetime_to_string(timeutils.datetime)\n        self.assertRegex(result, r'^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$')\n        parsed = datetime.datetime.strptime(result, '%Y-%m-%d %H:%M:%S')\n        self.assertEqual(parsed, timeutils.datetime.replace(microsecond=0))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 4160,
+    "output_tokens": 1296,
+    "seconds": 5.4,
+    "reply": "```python\nimport unittest\n\nimport datetime\n\nclass AgentTest_get_minutes(unittest.TestCase):\n\n    def test_get_minutes_1(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_minutes(\"2001-7-18 1:1:1\", \"2001-7-18 2:1:1\")\n        self.assertIsInstance(result, int)\n\n    def test_get_minutes_2(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_minutes(\"2001-7-18 1:1:1\", \"2001-7-18 2:1:1\")\n        self.assertEqual(result, 60)\n\n    def test_get_minutes_3(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_minutes(\"2023-06-14 19:30:03\", \"2023-06-14 19:30:03\")\n        self.assertEqual(result, 0)\n\n    def test_get_minutes_4(self):\n        timeutils = TimeUtils()\n        # 89 seconds is about 1.48 minutes, which rounds down to 1\n        result = timeutils.get_minutes(\"2001-07-18 01:00:00\", \"2001-07-18 01:01:29\")\n        self.assertEqual(result, 1)\n\n    def test_get_minutes_5(self):\n        timeutils = TimeUtils()\n        # 100 seconds is about 1.67 minutes, which rounds up to 2\n        result = timeutils.get_minutes(\"2001-07-18 01:00:00\", \"2001-07-18 01:01:40\")\n        self.assertEqual(result, 2)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 4680,
+    "output_tokens": 1037,
+    "seconds": 4.1,
+    "reply": "```python\nimport datetime\nimport re\n\nclass AgentTest_get_format_time(unittest.TestCase):\n\n    def test_get_format_time_1(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_format_time(2001, 7, 18, 1, 1, 1)\n        self.assertIsInstance(result, str)\n\n    def test_get_format_time_2(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_format_time(2001, 7, 18, 1, 1, 1)\n        self.assertEqual(result, \"2001-07-18 01:01:01\")\n\n    def test_get_format_time_3(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_format_time(2023, 12, 31, 23, 59, 58)\n        self.assertEqual(result, \"2023-12-31 23:59:58\")\n\n    def test_get_format_time_4(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_format_time(2000, 1, 9, 0, 5, 7)\n        self.assertRegex(result, r'^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$')\n        self.assertEqual(result, \"2000-01-09 00:05:07\")\n\n    def test_get_format_time_5(self):\n        timeutils = TimeUtils()\n        result = timeutils.get_format_time(2023, 6, 14, 19, 30, 3)\n        parsed = datetime.datetime.strptime(result, '%Y-%m-%d %H:%M:%S')\n        self.assertEqual(parsed, datetime.datetime(2023, 6, 14, 19, 30, 3))\n```"
+  }
+]

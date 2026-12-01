@@ -1,0 +1,22 @@
+[
+  {
+    "method": "_generate_cards",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_my_cards",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "evaluate_expression",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "answer",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

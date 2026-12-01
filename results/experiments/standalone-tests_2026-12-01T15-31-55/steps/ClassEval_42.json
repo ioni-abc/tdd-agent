@@ -1,0 +1,22 @@
+[
+  {
+    "method": "book_room",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_in",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_out",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_available_rooms",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

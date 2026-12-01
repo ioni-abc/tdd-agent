@@ -1,0 +1,12 @@
+[
+  {
+    "method": "merge_pdfs",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "extract_text_from_pdfs",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "method": "add_user",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "sign_in",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_sign_in",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "all_signed_in",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "all_not_signed_in",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

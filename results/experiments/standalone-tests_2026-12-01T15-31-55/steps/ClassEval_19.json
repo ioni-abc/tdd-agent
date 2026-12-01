@@ -1,0 +1,12 @@
+[
+  {
+    "method": "generate_primes",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_primes",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

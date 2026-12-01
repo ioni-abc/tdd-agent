@@ -1,0 +1,32 @@
+[
+  {
+    "method": "decimal_to_binary",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "binary_to_decimal",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "decimal_to_octal",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "octal_to_decimal",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "decimal_to_hex",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "hex_to_decimal",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

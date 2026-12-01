@@ -1,0 +1,17 @@
+[
+  {
+    "method": "caesar_cipher",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "vigenere_cipher",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "rail_fence_cipher",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

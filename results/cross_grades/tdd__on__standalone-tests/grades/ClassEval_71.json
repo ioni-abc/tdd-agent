@@ -1,0 +1,12 @@
+{
+  "task_id": "ClassEval_71",
+  "counts": {
+    "tests_total": 15,
+    "tests_passed": 13,
+    "tests_failed": 2,
+    "tests_errored": 0
+  },
+  "class_passed": false,
+  "timed_out": false,
+  "log": "test_check_win_1 (temp_file.AgentTest_check_win.test_check_win_1) ... ok\ntest_check_win_2 (temp_file.AgentTest_check_win.test_check_win_2) ... ok\ntest_check_win_3 (temp_file.AgentTest_check_win.test_check_win_3) ... ok\ntest_check_win_4 (temp_file.AgentTest_check_win.test_check_win_4) ... FAIL\ntest_check_win_5 (temp_file.AgentTest_check_win.test_check_win_5) ... ok\ntest_init_game_1 (temp_file.AgentTest_init_game.test_init_game_1) ... ok\ntest_init_game_2 (temp_file.AgentTest_init_game.test_init_game_2) ... ok\ntest_init_game_3 (temp_file.AgentTest_init_game.test_init_game_3) ... ok\ntest_init_game_4 (temp_file.AgentTest_init_game.test_init_game_4) ... FAIL\ntest_init_game_5 (temp_file.AgentTest_init_game.test_init_game_5) ... ok\ntest_move_1 (temp_file.AgentTest_move.test_move_1) ... ok\ntest_move_2 (temp_file.AgentTest_move.test_move_2) ... ok\ntest_move_3 (temp_file.AgentTest_move.test_move_3) ... ok\ntest_move_4 (temp_file.AgentTest_move.test_move_4) ... ok\ntest_move_5 (temp_file.AgentTest_move.test_move_5) ... ok\n\n======================================================================\nFAIL: test_check_win_4 (temp_file.AgentTest_check_win.test_check_win_4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/9x/ldh22fhs6m388ywc7hb7f9qc0000gn/T/tmp7ubg_985/temp_file.py\", line 194, in test_check_win_4\n    self.assertTrue(game.check_win())\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_init_game_4 (temp_file.AgentTest_init_game.test_init_game_4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/9x/ldh22fhs6m388ywc7hb7f9qc0000gn/T/tmp7ubg_985/temp_file.py\", line 154, in test_init_game_4\n    self.assertEqual(sorted(game.targets), sorted([(2, 4), (3, 4)]))\nAssertionError: Lists differ: [(2, 4), (3, 5)] != [(2, 4), (3, 4)]\n\nFirst differing element 1:\n(3, 5)\n(3, 4)\n\n- [(2, 4), (3, 5)]\n?              ^\n\n+ [(2, 4), (3, 4)]\n?              ^\n\n\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nFAILED (failures=2)\n"
+}

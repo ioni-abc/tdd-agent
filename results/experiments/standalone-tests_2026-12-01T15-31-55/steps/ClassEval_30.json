@@ -1,0 +1,32 @@
+[
+  {
+    "method": "get_sum",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_min",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_max",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_variance",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_std_deviation",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_correlation",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

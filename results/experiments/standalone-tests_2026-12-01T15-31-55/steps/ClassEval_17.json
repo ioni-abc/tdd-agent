@@ -1,0 +1,32 @@
+[
+  {
+    "method": "add_event",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_event",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_events",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_available",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_available_slots",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_upcoming_events",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

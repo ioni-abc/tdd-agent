@@ -1,0 +1,27 @@
+[
+  {
+    "method": "load_image",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "save_image",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "resize_image",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "rotate_image",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "adjust_brightness",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "method": "read_excel",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "write_excel",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process_excel_data",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

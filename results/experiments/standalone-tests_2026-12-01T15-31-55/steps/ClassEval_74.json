@@ -1,0 +1,27 @@
+[
+  {
+    "method": "add_white_list",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "del_white_list",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "recv",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "send",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "show",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

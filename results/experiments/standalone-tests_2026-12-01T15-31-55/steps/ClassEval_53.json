@@ -1,0 +1,12 @@
+[
+  {
+    "method": "add_word",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "find_longest_word",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

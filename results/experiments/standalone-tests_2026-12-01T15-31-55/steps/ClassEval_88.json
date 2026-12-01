@@ -1,0 +1,27 @@
+[
+  {
+    "method": "factorial",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "taylor",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "cos",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "sin",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "tan",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

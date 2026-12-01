@@ -1,0 +1,22 @@
+[
+  {
+    "method": "add_course",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_course",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_free_at",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_course_conflict",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

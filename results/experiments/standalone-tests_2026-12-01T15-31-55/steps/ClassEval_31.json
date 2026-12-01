@@ -1,0 +1,22 @@
+[
+  {
+    "method": "correlation_coefficient",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "skewness",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "kurtosis",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "pdf",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

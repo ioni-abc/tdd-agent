@@ -1,0 +1,12 @@
+[
+  {
+    "method": "display",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "interpret",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "method": "add_product",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "update_product_quantity",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_product_quantity",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "create_order",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "change_order_status",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "track_order",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

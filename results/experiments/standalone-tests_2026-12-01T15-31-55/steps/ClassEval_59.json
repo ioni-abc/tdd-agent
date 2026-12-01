@@ -1,0 +1,17 @@
+[
+  {
+    "method": "add_movie",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "book_ticket",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "available_movies",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

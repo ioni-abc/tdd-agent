@@ -1,0 +1,12 @@
+[
+  {
+    "method": "text2int",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_valid_input",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

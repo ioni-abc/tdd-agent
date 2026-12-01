@@ -1,0 +1,17 @@
+[
+  {
+    "method": "split_sentences",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "count_words",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process_text_file",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

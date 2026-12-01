@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 981,
+    "output_tokens": 1017,
+    "seconds": 4.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_match_in_pattern(unittest.TestCase):\n\n    def test_match_in_pattern_1(self):\n        # Docstring example: the only 'A' in \"AB\" is at index 0.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"AB\")\n        self.assertEqual(boyerMooreSearch.match_in_pattern(\"A\"), 0)\n\n    def test_match_in_pattern_2(self):\n        # 'B' occurs once in \"AB\", at index 1.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"AB\")\n        self.assertEqual(boyerMooreSearch.match_in_pattern(\"B\"), 1)\n\n    def test_match_in_pattern_3(self):\n        # 'A' occurs at indices 0 and 2 of \"ABAB\"; the rightmost is 2.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"ABAB\")\n        self.assertEqual(boyerMooreSearch.match_in_pattern(\"A\"), 2)\n\n    def test_match_in_pattern_4(self):\n        # 'B' occurs at indices 1 and 3 of \"ABAB\"; the rightmost is 3.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"ABAB\")\n        self.assertEqual(boyerMooreSearch.match_in_pattern(\"B\"), 3)\n\n    def test_match_in_pattern_5(self):\n        # Every position holds 'A' in \"AAAA\"; the rightmost is the last index, 3.\n        boyerMooreSearch = BoyerMooreSearch(\"AAAAAA\", \"AAAA\")\n        self.assertEqual(boyerMooreSearch.match_in_pattern(\"A\"), 3)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1596,
+    "output_tokens": 1695,
+    "seconds": 6.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_mismatch_in_text(unittest.TestCase):\n\n    def test_mismatch_in_text_1(self):\n        # Docstring example: aligned at 0, \"ABC\" matches \"ABA\" up to index 2, where 'A' != 'C'.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"ABC\")\n        self.assertEqual(boyerMooreSearch.mismatch_in_text(0), 2)\n\n    def test_mismatch_in_text_2(self):\n        # \"AB\" fully matches the text at position 0, so there is no mismatch: -1.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"AB\")\n        self.assertEqual(boyerMooreSearch.mismatch_in_text(0), -1)\n\n    def test_mismatch_in_text_3(self):\n        # \"AB\" fully matches the text at position 3 (\"AB\" at indices 3 and 4): -1.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"AB\")\n        self.assertEqual(boyerMooreSearch.mismatch_in_text(3), -1)\n\n    def test_mismatch_in_text_4(self):\n        # Aligned at 0, text[0]='X' differs from pattern[0]='A'; the only mismatch is at index 0.\n        boyerMooreSearch = BoyerMooreSearch(\"XBCD\", \"ABC\")\n        self.assertEqual(boyerMooreSearch.mismatch_in_text(0), 0)\n\n    def test_mismatch_in_text_5(self):\n        # Aligned at 2, \"CDX\" matches text indices 2 and 3 ('C', 'D') but text[4]='E' differs from 'X'.\n        boyerMooreSearch = BoyerMooreSearch(\"ABCDEF\", \"CDX\")\n        self.assertEqual(boyerMooreSearch.mismatch_in_text(2), 4)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2265,
+    "output_tokens": 1043,
+    "seconds": 4.0,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_bad_character_heuristic(unittest.TestCase):\n\n    def test_bad_character_heuristic_1(self):\n        # Docstring example: \"AB\" occurs in \"ABAABA\" at positions 0 and 3.\n        boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"AB\")\n        self.assertEqual(boyerMooreSearch.bad_character_heuristic(), [0, 3])\n\n    def test_bad_character_heuristic_2(self):\n        # \"XY\" never occurs in \"ABCDEF\", so the list of positions is empty.\n        boyerMooreSearch = BoyerMooreSearch(\"ABCDEF\", \"XY\")\n        self.assertEqual(boyerMooreSearch.bad_character_heuristic(), [])\n\n    def test_bad_character_heuristic_3(self):\n        # The pattern equals the whole text, so it occurs once, at position 0.\n        boyerMooreSearch = BoyerMooreSearch(\"ABC\", \"ABC\")\n        self.assertEqual(boyerMooreSearch.bad_character_heuristic(), [0])\n\n    def test_bad_character_heuristic_4(self):\n        # \"AA\" occurs in \"AAAA\" at overlapping positions 0, 1 and 2; all must be reported.\n        boyerMooreSearch = BoyerMooreSearch(\"AAAA\", \"AA\")\n        self.assertEqual(boyerMooreSearch.bad_character_heuristic(), [0, 1, 2])\n\n    def test_bad_character_heuristic_5(self):\n        # \"AB\" occurs only once, at the end of \"XXXXAB\", at position 4.\n        boyerMooreSearch = BoyerMooreSearch(\"XXXXAB\", \"AB\")\n        self.assertEqual(boyerMooreSearch.bad_character_heuristic(), [4])\n```"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 785,
+    "output_tokens": 569,
+    "seconds": 2.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_factorial(unittest.TestCase):\n\n    def setUp(self):\n        self.calc = TriCalculator()\n\n    def test_factorial_1(self):\n        self.assertEqual(self.calc.factorial(5), 120)\n\n    def test_factorial_2(self):\n        self.assertEqual(self.calc.factorial(1), 1)\n\n    def test_factorial_3(self):\n        self.assertEqual(self.calc.factorial(3), 6)\n\n    def test_factorial_4(self):\n        self.assertEqual(self.calc.factorial(10), 3628800)\n\n    def test_factorial_5(self):\n        result = self.calc.factorial(4)\n        self.assertIsInstance(result, int)\n        self.assertEqual(result, 24)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1043,
+    "output_tokens": 916,
+    "seconds": 4.0,
+    "reply": "```python\nimport unittest\nfrom math import pi, fabs\n\n\nclass AgentTest_taylor(unittest.TestCase):\n\n    def setUp(self):\n        self.calc = TriCalculator()\n\n    def test_taylor_1(self):\n        self.assertAlmostEqual(self.calc.taylor(60, 50), 0.5, places=10)\n\n    def test_taylor_2(self):\n        self.assertAlmostEqual(self.calc.taylor(0, 10), 1.0, places=10)\n\n    def test_taylor_3(self):\n        self.assertAlmostEqual(self.calc.taylor(180, 50), -1.0, places=10)\n\n    def test_taylor_4(self):\n        self.assertAlmostEqual(self.calc.taylor(90, 50), 0.0, places=10)\n\n    def test_taylor_5(self):\n        result = self.calc.taylor(60, 50)\n        self.assertIsInstance(result, float)\n        self.assertLess(fabs(result - 0.5), 1e-10)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1371,
+    "output_tokens": 947,
+    "seconds": 6.6,
+    "reply": "```python\nimport unittest\nimport math\n\n\nclass AgentTest_cos(unittest.TestCase):\n\n    def setUp(self):\n        self.calc = TriCalculator()\n\n    def test_cos_1(self):\n        self.assertAlmostEqual(self.calc.cos(60), 0.5, places=10)\n\n    def test_cos_2(self):\n        self.assertAlmostEqual(self.calc.cos(0), 1.0, places=10)\n\n    def test_cos_3(self):\n        self.assertAlmostEqual(self.calc.cos(180), -1.0, places=10)\n\n    def test_cos_4(self):\n        self.assertAlmostEqual(self.calc.cos(90), 0.0, places=10)\n\n    def test_cos_5(self):\n        result = self.calc.cos(60)\n        self.assertIsInstance(result, float)\n        self.assertAlmostEqual(result, 0.5, places=10)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1669,
+    "output_tokens": 707,
+    "seconds": 3.3,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_sin(unittest.TestCase):\n\n    def setUp(self):\n        self.calc = TriCalculator()\n\n    def test_sin_1(self):\n        self.assertAlmostEqual(self.calc.sin(30), 0.5, places=10)\n\n    def test_sin_2(self):\n        self.assertAlmostEqual(self.calc.sin(0), 0.0, places=10)\n\n    def test_sin_3(self):\n        self.assertAlmostEqual(self.calc.sin(90), 1.0, places=10)\n\n    def test_sin_4(self):\n        self.assertAlmostEqual(self.calc.sin(180), 0.0, places=10)\n\n    def test_sin_5(self):\n        result = self.calc.sin(30)\n        self.assertIsInstance(result, float)\n        self.assertAlmostEqual(result, 0.5, places=10)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1964,
+    "output_tokens": 674,
+    "seconds": 3.2,
+    "reply": "```python\nimport unittest\n\nimport math\n\nclass AgentTest_tan(unittest.TestCase):\n\n    def setUp(self):\n        self.calc = TriCalculator()\n\n    def test_tan_1(self):\n        self.assertAlmostEqual(self.calc.tan(45), 1.0, places=10)\n\n    def test_tan_2(self):\n        self.assertAlmostEqual(self.calc.tan(0), 0.0, places=10)\n\n    def test_tan_3(self):\n        self.assertAlmostEqual(self.calc.tan(30), 1 / math.sqrt(3), places=10)\n\n    def test_tan_4(self):\n        self.assertAlmostEqual(self.calc.tan(60), math.sqrt(3), places=10)\n\n    def test_tan_5(self):\n        result = self.calc.tan(45)\n        self.assertIsInstance(result, float)\n        self.assertAlmostEqual(result, 1.0, places=10)\n```"
+  }
+]

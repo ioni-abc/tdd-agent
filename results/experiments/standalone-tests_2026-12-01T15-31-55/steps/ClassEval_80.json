@@ -1,0 +1,22 @@
+[
+  {
+    "method": "select",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "insert",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "delete",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "update",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

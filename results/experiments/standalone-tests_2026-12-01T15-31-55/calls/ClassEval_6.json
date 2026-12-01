@@ -1,0 +1,18 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 696,
+    "output_tokens": 735,
+    "seconds": 3.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_setNum(unittest.TestCase):\n\n    def test_setNum_1(self):\n        a = AvgPartition([1, 2, 3, 4], 2)\n        self.assertEqual(a.setNum(), (2, 0))\n\n    def test_setNum_2(self):\n        a = AvgPartition([1, 2, 3, 4, 5], 2)\n        self.assertEqual(a.setNum(), (2, 1))\n\n    def test_setNum_3(self):\n        a = AvgPartition([10, 20, 30, 40, 50], 3)\n        self.assertEqual(a.setNum(), (1, 2))\n\n    def test_setNum_4(self):\n        a = AvgPartition([1, 2, 3], 1)\n        result = a.setNum()\n        self.assertIsInstance(result, tuple)\n        self.assertEqual(result, (3, 0))\n\n    def test_setNum_5(self):\n        a = AvgPartition([1, 2, 3, 4, 5, 6, 7], 7)\n        self.assertEqual(a.setNum(), (1, 0))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1054,
+    "output_tokens": 1252,
+    "seconds": 5.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get(unittest.TestCase):\n\n    def test_get_1(self):\n        a = AvgPartition([1, 2, 3, 4], 2)\n        self.assertEqual(a.get(0), [1, 2])\n\n    def test_get_2(self):\n        a = AvgPartition([1, 2, 3, 4], 2)\n        self.assertEqual(a.get(1), [3, 4])\n\n    def test_get_3(self):\n        a = AvgPartition([1, 2, 3], 1)\n        result = a.get(0)\n        self.assertIsInstance(result, list)\n        self.assertEqual(result, [1, 2, 3])\n\n    def test_get_4(self):\n        lst = [1, 2, 3, 4, 5]\n        a = AvgPartition(lst, 2)\n        first = a.get(0)\n        second = a.get(1)\n        self.assertEqual(sorted([len(first), len(second)]), [2, 3])\n        self.assertEqual(first + second, lst)\n\n    def test_get_5(self):\n        lst = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]\n        a = AvgPartition(lst, 3)\n        blocks = [a.get(i) for i in range(3)]\n        lengths = [len(b) for b in blocks]\n        self.assertEqual(sum(lengths), len(lst))\n        self.assertLessEqual(max(lengths) - min(lengths), 1)\n        combined = []\n        for b in blocks:\n            combined.extend(b)\n        self.assertEqual(combined, lst)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+  }
+]

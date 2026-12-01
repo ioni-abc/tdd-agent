@@ -1,0 +1,18 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 709,
+    "output_tokens": 925,
+    "seconds": 3.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_generate_primes(unittest.TestCase):\n\n    def test_generate_primes_1(self):\n        cs = ChandrasekharSieve(20)\n        self.assertEqual(cs.generate_primes(), [2, 3, 5, 7, 11, 13, 17, 19])\n\n    def test_generate_primes_2(self):\n        cs = ChandrasekharSieve(7)\n        self.assertEqual(cs.generate_primes(), [2, 3, 5, 7])\n\n    def test_generate_primes_3(self):\n        cs = ChandrasekharSieve(1)\n        self.assertEqual(cs.generate_primes(), [])\n\n    def test_generate_primes_4(self):\n        cs = ChandrasekharSieve(50)\n        result = cs.generate_primes()\n        self.assertIsInstance(result, list)\n        self.assertEqual(result, sorted(result))\n        self.assertTrue(all(p <= 50 for p in result))\n\n    def test_generate_primes_5(self):\n        cs = ChandrasekharSieve(100)\n        expected = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47,\n                    53, 59, 61, 67, 71, 73, 79, 83, 89, 97]\n        self.assertEqual(cs.generate_primes(), expected)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1171,
+    "output_tokens": 810,
+    "seconds": 3.4,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_primes(unittest.TestCase):\n\n    def test_get_primes_1(self):\n        cs = ChandrasekharSieve(20)\n        self.assertEqual(cs.get_primes(), [2, 3, 5, 7, 11, 13, 17, 19])\n\n    def test_get_primes_2(self):\n        cs = ChandrasekharSieve(7)\n        self.assertEqual(cs.get_primes(), [2, 3, 5, 7])\n\n    def test_get_primes_3(self):\n        cs = ChandrasekharSieve(1)\n        self.assertEqual(cs.get_primes(), [])\n\n    def test_get_primes_4(self):\n        cs = ChandrasekharSieve(100)\n        expected = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47,\n                    53, 59, 61, 67, 71, 73, 79, 83, 89, 97]\n        self.assertEqual(cs.get_primes(), expected)\n\n    def test_get_primes_5(self):\n        cs = ChandrasekharSieve(50)\n        result = cs.get_primes()\n        self.assertIsInstance(result, list)\n        self.assertEqual(result, cs.generate_primes())\n        self.assertTrue(all(p <= 50 for p in result))\n```"
+  }
+]

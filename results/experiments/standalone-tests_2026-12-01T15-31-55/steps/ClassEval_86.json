@@ -1,0 +1,17 @@
+[
+  {
+    "method": "make_move",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_winner",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_board_full",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

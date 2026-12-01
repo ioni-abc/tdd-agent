@@ -1,0 +1,18 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 683,
+    "output_tokens": 698,
+    "seconds": 3.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_is_hex_char(unittest.TestCase):\n\n    def test_is_hex_char_1(self):\n        # Lowercase hexadecimal letters a-f are hex digits.\n        for char in 'abcdef':\n            self.assertTrue(NumericEntityUnescaper.is_hex_char(char))\n\n    def test_is_hex_char_2(self):\n        # Uppercase hexadecimal letters A-F are hex digits.\n        for char in 'ABCDEF':\n            self.assertTrue(NumericEntityUnescaper.is_hex_char(char))\n\n    def test_is_hex_char_3(self):\n        # Decimal digits 0-9 are hexadecimal digits.\n        for char in '0123456789':\n            self.assertTrue(NumericEntityUnescaper.is_hex_char(char))\n\n    def test_is_hex_char_4(self):\n        # Letters beyond f/F are not hexadecimal digits.\n        for char in 'gGzZxX':\n            self.assertFalse(NumericEntityUnescaper.is_hex_char(char))\n\n    def test_is_hex_char_5(self):\n        # Non-alphanumeric characters that are not hex digits return False.\n        for char in ' #;&-':\n            self.assertFalse(NumericEntityUnescaper.is_hex_char(char))\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1115,
+    "output_tokens": 997,
+    "seconds": 4.4,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_replace(unittest.TestCase):\n\n    def test_replace_1(self):\n        # Docstring example: decimal numeric references are replaced by their characters.\n        unescaper = NumericEntityUnescaper()\n        self.assertEqual(unescaper.replace(\"&#65;&#66;&#67;\"), 'ABC')\n\n    def test_replace_2(self):\n        # A string containing no numeric character references is returned unchanged.\n        unescaper = NumericEntityUnescaper()\n        self.assertEqual(unescaper.replace(\"Hello, world!\"), \"Hello, world!\")\n\n    def test_replace_3(self):\n        # References embedded between ordinary text are replaced in place.\n        unescaper = NumericEntityUnescaper()\n        self.assertEqual(unescaper.replace(\"a&#66;c\"), \"aBc\")\n\n    def test_replace_4(self):\n        # Hexadecimal numeric character references are also replaced by their characters.\n        unescaper = NumericEntityUnescaper()\n        self.assertEqual(unescaper.replace(\"&#x41;&#x42;\"), \"AB\")\n\n    def test_replace_5(self):\n        # References may denote non-ASCII code points, producing the corresponding Unicode character.\n        unescaper = NumericEntityUnescaper()\n        self.assertEqual(unescaper.replace(\"&#8364;\"), \"\\u20ac\")\n```"
+  }
+]

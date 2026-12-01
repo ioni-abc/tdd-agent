@@ -1,0 +1,17 @@
+[
+  {
+    "method": "remove_punctuation",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "lemmatize_sentence",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_pos_tag",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

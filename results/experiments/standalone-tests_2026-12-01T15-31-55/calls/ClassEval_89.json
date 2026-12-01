@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 885,
+    "output_tokens": 1281,
+    "seconds": 6.0,
+    "reply": "```python\nimport random\nimport unittest\n\n\nclass AgentTest__generate_cards(unittest.TestCase):\n\n    def test__generate_cards_1(self):\n        game = TwentyFourPointGame()\n        game._generate_cards()\n        self.assertEqual(len(game.nums), 4)\n\n    def test__generate_cards_2(self):\n        game = TwentyFourPointGame()\n        game._generate_cards()\n        for card in game.nums:\n            self.assertIsInstance(card, int)\n            self.assertNotIsInstance(card, bool)\n\n    def test__generate_cards_3(self):\n        game = TwentyFourPointGame()\n        for _ in range(200):\n            game._generate_cards()\n            for card in game.nums:\n                self.assertGreaterEqual(card, 1)\n                self.assertLessEqual(card, 9)\n\n    def test__generate_cards_4(self):\n        game = TwentyFourPointGame()\n        seen = set()\n        for _ in range(1000):\n            game._generate_cards()\n            seen.update(game.nums)\n        self.assertIn(1, seen)\n        self.assertIn(9, seen)\n\n    def test__generate_cards_5(self):\n        game = TwentyFourPointGame()\n        for _ in range(10):\n            game._generate_cards()\n            self.assertEqual(len(game.nums), 4)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1328,
+    "output_tokens": 821,
+    "seconds": 3.7,
+    "reply": "```python\nimport unittest\n\n\nimport random\n\nimport unittest\n\nclass AgentTest_get_my_cards(unittest.TestCase):\n\n    def test_get_my_cards_1(self):\n        game = TwentyFourPointGame()\n        cards = game.get_my_cards()\n        self.assertIsInstance(cards, list)\n\n    def test_get_my_cards_2(self):\n        game = TwentyFourPointGame()\n        cards = game.get_my_cards()\n        self.assertEqual(len(cards), 4)\n\n    def test_get_my_cards_3(self):\n        game = TwentyFourPointGame()\n        cards = game.get_my_cards()\n        for card in cards:\n            self.assertIsInstance(card, int)\n            self.assertNotIsInstance(card, bool)\n\n    def test_get_my_cards_4(self):\n        game = TwentyFourPointGame()\n        for _ in range(200):\n            cards = game.get_my_cards()\n            self.assertEqual(len(cards), 4)\n            for card in cards:\n                self.assertGreaterEqual(card, 1)\n                self.assertLessEqual(card, 9)\n\n    def test_get_my_cards_5(self):\n        game = TwentyFourPointGame()\n        seen = set()\n        for _ in range(1000):\n            seen.update(game.get_my_cards())\n        self.assertIn(1, seen)\n        self.assertIn(9, seen)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1792,
+    "output_tokens": 795,
+    "seconds": 3.6,
+    "reply": "```python\nimport unittest\n\n\nimport random\n\nimport unittest\n\nclass AgentTest_evaluate_expression(unittest.TestCase):\n\n    def test_evaluate_expression_1(self):\n        game = TwentyFourPointGame()\n        self.assertTrue(game.evaluate_expression(\"4*3+6+6\"))\n\n    def test_evaluate_expression_2(self):\n        game = TwentyFourPointGame()\n        self.assertFalse(game.evaluate_expression(\"1+2+3+4\"))\n\n    def test_evaluate_expression_3(self):\n        game = TwentyFourPointGame()\n        self.assertTrue(game.evaluate_expression(\"6*4\"))\n\n    def test_evaluate_expression_4(self):\n        game = TwentyFourPointGame()\n        result = game.evaluate_expression(\"2*2\")\n        self.assertIsInstance(result, bool)\n        self.assertFalse(result)\n\n    def test_evaluate_expression_5(self):\n        game = TwentyFourPointGame()\n        self.assertTrue(game.evaluate_expression(\"(2+4)*4\"))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2129,
+    "output_tokens": 1719,
+    "seconds": 8.1,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_answer(unittest.TestCase):\n\n    def test_answer_1(self):\n        game = TwentyFourPointGame()\n        game.nums = [4, 3, 6, 6]\n        self.assertTrue(game.answer(\"4*3+6+6\"))\n\n    def test_answer_2(self):\n        game = TwentyFourPointGame()\n        game.nums = [1, 2, 3, 4]\n        self.assertTrue(game.answer(\"(1+2+3)*4\"))\n\n    def test_answer_3(self):\n        game = TwentyFourPointGame()\n        game.nums = [9, 9, 9, 9]\n        self.assertFalse(game.answer(\"9*9-9-9\"))\n\n    def test_answer_4(self):\n        game = TwentyFourPointGame()\n        game.nums = [2, 2, 6, 6]\n        self.assertTrue(game.answer(\"2*6+2*6\"))\n\n    def test_answer_5(self):\n        game = TwentyFourPointGame()\n        game.nums = [4, 3, 6, 6]\n        result = game.answer(\"4+3+6+6\")\n        self.assertIsInstance(result, bool)\n        self.assertFalse(result)\n```"
+  }
+]

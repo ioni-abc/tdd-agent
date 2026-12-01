@@ -1,0 +1,12 @@
+[
+  {
+    "method": "mrr",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "map",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

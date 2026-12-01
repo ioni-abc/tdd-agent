@@ -1,0 +1,17 @@
+[
+  {
+    "method": "get_page",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_page_info",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "search",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "method": "mean",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "median",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "mode",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

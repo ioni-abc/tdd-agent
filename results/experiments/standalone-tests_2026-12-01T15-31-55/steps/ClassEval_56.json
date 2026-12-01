@@ -1,0 +1,27 @@
+[
+  {
+    "method": "update",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "precision",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "recall",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "f1_score",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "accuracy",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

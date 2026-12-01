@@ -1,0 +1,12 @@
+{
+  "task_id": "ClassEval_11",
+  "counts": {
+    "tests_total": 20,
+    "tests_passed": 19,
+    "tests_failed": 0,
+    "tests_errored": 1
+  },
+  "class_passed": false,
+  "timed_out": false,
+  "log": "test_add_1 (temp_file.AgentTest_add.test_add_1) ... ok\ntest_add_2 (temp_file.AgentTest_add.test_add_2) ... ok\ntest_add_3 (temp_file.AgentTest_add.test_add_3) ... ok\ntest_add_4 (temp_file.AgentTest_add.test_add_4) ... ok\ntest_add_5 (temp_file.AgentTest_add.test_add_5) ... ok\ntest_check_1 (temp_file.AgentTest_check.test_check_1) ... ok\ntest_check_2 (temp_file.AgentTest_check.test_check_2) ... ok\ntest_check_3 (temp_file.AgentTest_check.test_check_3) ... ok\ntest_check_4 (temp_file.AgentTest_check.test_check_4) ... ok\ntest_check_5 (temp_file.AgentTest_check.test_check_5) ... ok\ntest_has_1 (temp_file.AgentTest_has.test_has_1) ... ok\ntest_has_2 (temp_file.AgentTest_has.test_has_2) ... ok\ntest_has_3 (temp_file.AgentTest_has.test_has_3) ... ERROR\ntest_has_4 (temp_file.AgentTest_has.test_has_4) ... ok\ntest_has_5 (temp_file.AgentTest_has.test_has_5) ... ok\ntest_remove_1 (temp_file.AgentTest_remove.test_remove_1) ... ok\ntest_remove_2 (temp_file.AgentTest_remove.test_remove_2) ... ok\ntest_remove_3 (temp_file.AgentTest_remove.test_remove_3) ... ok\ntest_remove_4 (temp_file.AgentTest_remove.test_remove_4) ... ok\ntest_remove_5 (temp_file.AgentTest_remove.test_remove_5) ... ok\n\n======================================================================\nERROR: test_has_3 (temp_file.AgentTest_has.test_has_3)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/9x/ldh22fhs6m388ywc7hb7f9qc0000gn/T/tmp_i9iifej/temp_file.py\", line 80, in test_has_3\n    self.assertFalse(BitStatusUtil.has(6, 1))\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/9x/ldh22fhs6m388ywc7hb7f9qc0000gn/T/tmp_i9iifej/temp_file.py\", line 9, in has\n    BitStatusUtil.check([states, stat])\n  File \"/private/var/folders/9x/ldh22fhs6m388ywc7hb7f9qc0000gn/T/tmp_i9iifej/temp_file.py\", line 25, in check\n    raise ValueError(f\"{arg} not even\")\nValueError: 1 not even\n\n----------------------------------------------------------------------\nRan 20 tests in 0.001s\n\nFAILED (errors=1)\n"
+}

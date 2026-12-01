@@ -1,0 +1,37 @@
+[
+  {
+    "method": "get_target_temperature",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "set_target_temperature",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_mode",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "set_mode",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "auto_set_mode",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "auto_check_conflict",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "simulate_operation",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "method": "read_xml",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "write_xml",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "process_xml_data",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "find_element",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

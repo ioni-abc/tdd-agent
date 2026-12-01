@@ -1,0 +1,17 @@
+[
+  {
+    "method": "is_valid_ipv4",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_valid_ipv6",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_hostname",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

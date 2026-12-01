@@ -1,0 +1,22 @@
+[
+  {
+    "method": "generate_mine_sweeper_map",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "generate_playerMap",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_won",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "sweep",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

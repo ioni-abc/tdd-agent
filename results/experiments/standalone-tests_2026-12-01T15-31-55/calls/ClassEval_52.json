@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1069,
+    "output_tokens": 1128,
+    "seconds": 5.0,
+    "reply": "```python\nimport unittest\nimport string\n\n\nclass AgentTest_remove_punctuation(unittest.TestCase):\n\n    def test_remove_punctuation_1(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.remove_punctuation(\"I am running in a race.\"),\n            'I am running in a race'\n        )\n\n    def test_remove_punctuation_2(self):\n        lemmatization = Lemmatization()\n        result = lemmatization.remove_punctuation(\"Hello, world!\")\n        self.assertIsInstance(result, str)\n        self.assertEqual(result, 'Hello world')\n\n    def test_remove_punctuation_3(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.remove_punctuation(\"Wait... what?!\"),\n            'Wait what'\n        )\n\n    def test_remove_punctuation_4(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.remove_punctuation(\"I am running in a race\"),\n            'I am running in a race'\n        )\n\n    def test_remove_punctuation_5(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.remove_punctuation(string.punctuation),\n            ''\n        )\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1510,
+    "output_tokens": 1195,
+    "seconds": 5.1,
+    "reply": "```python\nimport unittest\n\n\nimport unittest\n\nimport string\n\nclass AgentTest_lemmatize_sentence(unittest.TestCase):\n\n    def test_lemmatize_sentence_1(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.lemmatize_sentence(\"I am running in a race.\"),\n            ['I', 'be', 'run', 'in', 'a', 'race']\n        )\n\n    def test_lemmatize_sentence_2(self):\n        lemmatization = Lemmatization()\n        result = lemmatization.lemmatize_sentence(\"Hello, world!\")\n        self.assertIsInstance(result, list)\n        for word in result:\n            self.assertIsInstance(word, str)\n        self.assertEqual(result, ['Hello', 'world'])\n\n    def test_lemmatize_sentence_3(self):\n        lemmatization = Lemmatization()\n        result = lemmatization.lemmatize_sentence(\"Wait... what?!\")\n        for word in result:\n            for char in string.punctuation:\n                self.assertNotIn(char, word)\n        self.assertEqual(result, ['Wait', 'what'])\n\n    def test_lemmatize_sentence_4(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(lemmatization.lemmatize_sentence(\"\"), [])\n\n    def test_lemmatize_sentence_5(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.lemmatize_sentence(\"The cats are sleeping.\"),\n            ['The', 'cat', 'be', 'sleep']\n        )\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2043,
+    "output_tokens": 1258,
+    "seconds": 5.2,
+    "reply": "```python\nimport unittest\n\nimport string\n\nclass AgentTest_get_pos_tag(unittest.TestCase):\n\n    def test_get_pos_tag_1(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.get_pos_tag(\"I am running in a race.\"),\n            ['PRP', 'VBP', 'VBG', 'IN', 'DT', 'NN']\n        )\n\n    def test_get_pos_tag_2(self):\n        lemmatization = Lemmatization()\n        result = lemmatization.get_pos_tag(\"Hello, world!\")\n        self.assertIsInstance(result, list)\n        for tag in result:\n            self.assertIsInstance(tag, str)\n        self.assertEqual(len(result), 2)\n\n    def test_get_pos_tag_3(self):\n        lemmatization = Lemmatization()\n        result = lemmatization.get_pos_tag(\"Wait... what?!\")\n        self.assertIsInstance(result, list)\n        self.assertEqual(len(result), 2)\n        for tag in result:\n            self.assertIsInstance(tag, str)\n            for char in string.punctuation:\n                self.assertNotIn(char, tag)\n\n    def test_get_pos_tag_4(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(lemmatization.get_pos_tag(\"\"), [])\n\n    def test_get_pos_tag_5(self):\n        lemmatization = Lemmatization()\n        self.assertEqual(\n            lemmatization.get_pos_tag(\"I am running in a race\"),\n            ['PRP', 'VBP', 'VBG', 'IN', 'DT', 'NN']\n        )\n```"
+  }
+]

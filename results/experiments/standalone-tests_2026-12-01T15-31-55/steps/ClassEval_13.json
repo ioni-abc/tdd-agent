@@ -1,0 +1,22 @@
+[
+  {
+    "method": "add_book",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_book",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "view_inventory",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "view_book_quantity",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

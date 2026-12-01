@@ -1,0 +1,17 @@
+[
+  {
+    "method": "make_move",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_check_five_in_a_row",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "check_winner",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

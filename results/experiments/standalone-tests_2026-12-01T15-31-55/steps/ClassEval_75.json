@@ -1,0 +1,22 @@
+[
+  {
+    "method": "add_item",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_item",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "view_items",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "total_price",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

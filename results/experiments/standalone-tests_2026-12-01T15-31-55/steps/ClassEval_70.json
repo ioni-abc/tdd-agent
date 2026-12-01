@@ -1,0 +1,17 @@
+[
+  {
+    "method": "_validate_name",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_validate_sex",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_validate_phoneNumber",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

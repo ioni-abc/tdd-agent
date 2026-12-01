@@ -1,0 +1,50 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1304,
+    "output_tokens": 797,
+    "seconds": 3.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_is_operator(unittest.TestCase):\n\n    def test_is_operator_1(self):\n        self.assertTrue(ExpressionCalculator.is_operator(\"+\"))\n        self.assertTrue(ExpressionCalculator.is_operator(\"-\"))\n\n    def test_is_operator_2(self):\n        self.assertTrue(ExpressionCalculator.is_operator(\"*\"))\n        self.assertTrue(ExpressionCalculator.is_operator(\"/\"))\n        self.assertTrue(ExpressionCalculator.is_operator(\"%\"))\n\n    def test_is_operator_3(self):\n        self.assertTrue(ExpressionCalculator.is_operator(\"(\"))\n        self.assertTrue(ExpressionCalculator.is_operator(\")\"))\n\n    def test_is_operator_4(self):\n        for digit in \"0123456789\":\n            with self.subTest(digit=digit):\n                self.assertFalse(ExpressionCalculator.is_operator(digit))\n\n    def test_is_operator_5(self):\n        for char in [\"a\", \"Z\", \" \", \"=\", \"^\", \".\"]:\n            with self.subTest(char=char):\n                self.assertFalse(ExpressionCalculator.is_operator(char))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1709,
+    "output_tokens": 1098,
+    "seconds": 4.4,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_compare(unittest.TestCase):\n\n    def test_compare_1(self):\n        calc = ExpressionCalculator()\n        self.assertTrue(calc.compare(\"+\", \"-\"))\n        self.assertTrue(calc.compare(\"-\", \"+\"))\n\n    def test_compare_2(self):\n        calc = ExpressionCalculator()\n        for cur, peek in [(\"*\", \"+\"), (\"*\", \"-\"), (\"/\", \"+\"), (\"/\", \"-\"), (\"%\", \"+\"), (\"%\", \"-\")]:\n            with self.subTest(cur=cur, peek=peek):\n                self.assertTrue(calc.compare(cur, peek))\n\n    def test_compare_3(self):\n        calc = ExpressionCalculator()\n        for cur, peek in [(\"+\", \"*\"), (\"+\", \"/\"), (\"+\", \"%\"), (\"-\", \"*\"), (\"-\", \"/\"), (\"-\", \"%\")]:\n            with self.subTest(cur=cur, peek=peek):\n                self.assertFalse(calc.compare(cur, peek))\n\n    def test_compare_4(self):\n        calc = ExpressionCalculator()\n        for cur, peek in [(\"*\", \"/\"), (\"/\", \"*\"), (\"*\", \"%\"), (\"%\", \"*\"), (\"/\", \"%\"), (\"%\", \"/\")]:\n            with self.subTest(cur=cur, peek=peek):\n                self.assertTrue(calc.compare(cur, peek))\n\n    def test_compare_5(self):\n        calc = ExpressionCalculator()\n        for op in [\"+\", \"-\", \"*\", \"/\", \"%\"]:\n            with self.subTest(op=op):\n                self.assertTrue(calc.compare(op, op))\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2276,
+    "output_tokens": 1200,
+    "seconds": 5.5,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_prepare(unittest.TestCase):\n\n    def test_prepare_1(self):\n        calc = ExpressionCalculator()\n        calc.prepare(\"2+3*4\")\n        self.assertEqual(list(calc.postfix_stack), ['2', '3', '4', '*', '+'])\n\n    def test_prepare_2(self):\n        calc = ExpressionCalculator()\n        calc.prepare(\"2*3+4\")\n        self.assertEqual(list(calc.postfix_stack), ['2', '3', '*', '4', '+'])\n\n    def test_prepare_3(self):\n        calc = ExpressionCalculator()\n        calc.prepare(\"2-3+4\")\n        self.assertEqual(list(calc.postfix_stack), ['2', '3', '-', '4', '+'])\n\n    def test_prepare_4(self):\n        calc = ExpressionCalculator()\n        calc.prepare(\"12+345\")\n        self.assertEqual(list(calc.postfix_stack), ['12', '345', '+'])\n\n    def test_prepare_5(self):\n        calc = ExpressionCalculator()\n        calc.prepare(\"2 + 3 * 4\")\n        self.assertEqual(list(calc.postfix_stack), ['2', '3', '4', '*', '+'])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2709,
+    "output_tokens": 844,
+    "seconds": 3.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest__calculate(unittest.TestCase):\n\n    def test__calculate_1(self):\n        result = ExpressionCalculator._calculate(\"2\", \"3\", \"+\")\n        self.assertEqual(float(result), 5.0)\n\n    def test__calculate_2(self):\n        result = ExpressionCalculator._calculate(\"7\", \"4\", \"-\")\n        self.assertEqual(float(result), 3.0)\n\n    def test__calculate_3(self):\n        result = ExpressionCalculator._calculate(\"3\", \"4\", \"*\")\n        self.assertEqual(float(result), 12.0)\n\n    def test__calculate_4(self):\n        result = ExpressionCalculator._calculate(\"7\", \"2\", \"/\")\n        self.assertEqual(float(result), 3.5)\n\n    def test__calculate_5(self):\n        result = ExpressionCalculator._calculate(\"7\", \"3\", \"%\")\n        self.assertEqual(float(result), 1.0)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3020,
+    "output_tokens": 729,
+    "seconds": 3.0,
+    "reply": "```python\nclass AgentTest_transform(unittest.TestCase):\n\n    def test_transform_1(self):\n        self.assertEqual(ExpressionCalculator.transform(\"2 + 3 * 4\"), \"2+3*4\")\n\n    def test_transform_2(self):\n        self.assertEqual(ExpressionCalculator.transform(\"2+3*4\"), \"2+3*4\")\n\n    def test_transform_3(self):\n        self.assertEqual(ExpressionCalculator.transform(\"12 + 345\"), \"12+345\")\n\n    def test_transform_4(self):\n        self.assertEqual(ExpressionCalculator.transform(\"(2 + 3) * 4\"), \"(2+3)*4\")\n\n    def test_transform_5(self):\n        self.assertEqual(ExpressionCalculator.transform(\"7 % 3 / 2 - 1\"), \"7%3/2-1\")\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3308,
+    "output_tokens": 901,
+    "seconds": 3.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_calculate(unittest.TestCase):\n\n    def test_calculate_1(self):\n        calc = ExpressionCalculator()\n        result = calc.calculate(\"2 + 3 * 4\")\n        self.assertEqual(result, 14.0)\n\n    def test_calculate_2(self):\n        calc = ExpressionCalculator()\n        result = calc.calculate(\"(2 + 3) * 4\")\n        self.assertEqual(result, 20.0)\n\n    def test_calculate_3(self):\n        calc = ExpressionCalculator()\n        result = calc.calculate(\"7 / 2\")\n        self.assertEqual(result, 3.5)\n\n    def test_calculate_4(self):\n        calc = ExpressionCalculator()\n        result = calc.calculate(\"10 - 4 - 3\")\n        self.assertEqual(result, 3.0)\n\n    def test_calculate_5(self):\n        calc = ExpressionCalculator()\n        result = calc.calculate(\"7 % 3\")\n        self.assertIsInstance(result, float)\n        self.assertEqual(result, 1.0)\n```"
+  }
+]

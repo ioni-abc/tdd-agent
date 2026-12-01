@@ -1,0 +1,17 @@
+[
+  {
+    "method": "load_cookies",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "_save_cookies",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_cookies",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

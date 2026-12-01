@@ -1,0 +1,22 @@
+[
+  {
+    "method": "convert",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_supported_currencies",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add_currency_rate",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "update_currency_rate",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

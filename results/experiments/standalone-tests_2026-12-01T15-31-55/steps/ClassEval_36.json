@@ -1,0 +1,27 @@
+[
+  {
+    "method": "fetch",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_occupied_size",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_full_with_one_more_email",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "clear_inbox",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "send_to",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

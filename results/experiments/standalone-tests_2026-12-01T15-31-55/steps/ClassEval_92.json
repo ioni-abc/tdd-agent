@@ -1,0 +1,22 @@
+[
+  {
+    "method": "insert_user",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "search_user_by_username",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "delete_user_by_username",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "validate_user_login",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

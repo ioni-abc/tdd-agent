@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 818,
+    "output_tokens": 624,
+    "seconds": 3.0,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add(unittest.TestCase):\n\n    def test_add_1(self):\n        result = BigNumCalculator.add(\"12345678901234567890\", \"98765432109876543210\")\n        self.assertIsInstance(result, str)\n        self.assertEqual(result, \"111111111011111111100\")\n\n    def test_add_2(self):\n        self.assertEqual(BigNumCalculator.add(\"0\", \"0\"), \"0\")\n\n    def test_add_3(self):\n        self.assertEqual(BigNumCalculator.add(\"1\", \"1\"), \"2\")\n\n    def test_add_4(self):\n        self.assertEqual(BigNumCalculator.add(\"999\", \"1\"), \"1000\")\n\n    def test_add_5(self):\n        self.assertEqual(\n            BigNumCalculator.add(\"1\", \"99999999999999999999\"),\n            \"100000000000000000000\",\n        )\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1114,
+    "output_tokens": 793,
+    "seconds": 3.7,
+    "reply": "```python\nclass AgentTest_subtract(unittest.TestCase):\n\n    def test_subtract_1(self):\n        result = BigNumCalculator.subtract(\"12345678901234567890\", \"98765432109876543210\")\n        self.assertIsInstance(result, str)\n        self.assertEqual(result, \"-86419753208641975320\")\n\n    def test_subtract_2(self):\n        self.assertEqual(BigNumCalculator.subtract(\"5\", \"5\"), \"0\")\n\n    def test_subtract_3(self):\n        self.assertEqual(BigNumCalculator.subtract(\"1000\", \"1\"), \"999\")\n\n    def test_subtract_4(self):\n        self.assertEqual(BigNumCalculator.subtract(\"10\", \"25\"), \"-15\")\n\n    def test_subtract_5(self):\n        self.assertEqual(\n            BigNumCalculator.subtract(\"100000000000000000000\", \"1\"),\n            \"99999999999999999999\",\n        )\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1421,
+    "output_tokens": 996,
+    "seconds": 4.8,
+    "reply": "```python\nclass AgentTest_multiply(unittest.TestCase):\n\n    def test_multiply_1(self):\n        result = BigNumCalculator.multiply(\"12345678901234567890\", \"98765432109876543210\")\n        self.assertIsInstance(result, str)\n        self.assertEqual(result, \"1219326311370217952237463801111263526900\")\n\n    def test_multiply_2(self):\n        self.assertEqual(BigNumCalculator.multiply(\"12345\", \"0\"), \"0\")\n\n    def test_multiply_3(self):\n        self.assertEqual(BigNumCalculator.multiply(\"1\", \"1\"), \"1\")\n\n    def test_multiply_4(self):\n        self.assertEqual(BigNumCalculator.multiply(\"999\", \"999\"), \"998001\")\n\n    def test_multiply_5(self):\n        self.assertEqual(\n            BigNumCalculator.multiply(\"99999999999999999999\", \"2\"),\n            \"1\" + \"9\" * 19 + \"8\",\n        )\n```"
+  }
+]

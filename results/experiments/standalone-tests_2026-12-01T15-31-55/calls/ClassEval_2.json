@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1359,
+    "output_tokens": 821,
+    "seconds": 3.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_get_argument(unittest.TestCase):\n\n    def test_get_argument_1(self):\n        parser = ArgumentParser()\n        parser.arguments = {'key1': 'value1', 'arg2': 'value2', 'option1': True}\n        self.assertEqual(parser.get_argument('arg2'), 'value2')\n\n    def test_get_argument_2(self):\n        parser = ArgumentParser()\n        parser.arguments = {'arg1': 'value1', 'arg2': 'value2', 'option1': True, 'option2': True}\n        self.assertIs(parser.get_argument('option1'), True)\n\n    def test_get_argument_3(self):\n        parser = ArgumentParser()\n        parser.arguments = {'arg1': 'value1', 'arg2': 'value2'}\n        self.assertIsNone(parser.get_argument('missing_arg'))\n\n    def test_get_argument_4(self):\n        parser = ArgumentParser()\n        self.assertIsNone(parser.get_argument('arg1'))\n\n    def test_get_argument_5(self):\n        parser = ArgumentParser()\n        parser.arguments = {'arg1': 21, 'arg2': 'value2'}\n        self.assertEqual(parser.get_argument('arg1'), 21)\n        self.assertEqual(parser.get_argument('arg2'), 'value2')\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1820,
+    "output_tokens": 442,
+    "seconds": 1.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add_argument(unittest.TestCase):\n\n    def test_add_argument_1(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1', True, 'int')\n        self.assertEqual(parser.required, {'arg1'})\n\n    def test_add_argument_2(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1', True, 'int')\n        self.assertEqual(parser.types, {'arg1': 'int'})\n\n    def test_add_argument_3(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1')\n        self.assertNotIn('arg1', parser.required)\n        self.assertEqual(parser.required, set())\n\n    def test_add_argument_4(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1')\n        self.assertEqual(parser.types, {'arg1': str})\n\n    def test_add_argument_5(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1', True, 'int')\n        parser.add_argument('arg2', False, 'float')\n        self.assertEqual(parser.required, {'arg1'})\n        self.assertEqual(parser.types, {'arg1': 'int', 'arg2': 'float'})\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2257,
+    "output_tokens": 1079,
+    "seconds": 6.2,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest__convert_type(unittest.TestCase):\n\n    def test__convert_type_1(self):\n        parser = ArgumentParser()\n        parser.types = {'arg1': int}\n        result = parser._convert_type('arg1', '21')\n        self.assertEqual(result, 21)\n        self.assertIsInstance(result, int)\n\n    def test__convert_type_2(self):\n        parser = ArgumentParser()\n        parser.types = {'arg2': float}\n        result = parser._convert_type('arg2', '3.5')\n        self.assertEqual(result, 3.5)\n        self.assertIsInstance(result, float)\n\n    def test__convert_type_3(self):\n        parser = ArgumentParser()\n        parser.types = {'arg1': int}\n        self.assertEqual(parser._convert_type('arg1', 'abc'), 'abc')\n\n    def test__convert_type_4(self):\n        parser = ArgumentParser()\n        parser.types = {'arg1': int}\n        self.assertEqual(parser._convert_type('unknown_arg', '21'), '21')\n\n    def test__convert_type_5(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1', arg_type=int)\n        parser.add_argument('arg2')\n        self.assertEqual(parser._convert_type('arg1', '21'), 21)\n        self.assertEqual(parser._convert_type('arg2', 'value2'), 'value2')\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2752,
+    "output_tokens": 1365,
+    "seconds": 5.4,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_parse_arguments(unittest.TestCase):\n\n    def test_parse_arguments_1(self):\n        parser = ArgumentParser()\n        result = parser.parse_arguments(\"python script.py --arg1=value1 -arg2 value2 --option1 -option2\")\n        self.assertEqual(result, (True, None))\n        self.assertEqual(parser.arguments, {'arg1': 'value1', 'arg2': 'value2', 'option1': True, 'option2': True})\n\n    def test_parse_arguments_2(self):\n        parser = ArgumentParser()\n        result = parser.parse_arguments(\"python script.py --option1 -option2\")\n        self.assertEqual(result, (True, None))\n        self.assertIs(parser.get_argument('option1'), True)\n        self.assertIs(parser.get_argument('option2'), True)\n\n    def test_parse_arguments_3(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1', arg_type=int)\n        result = parser.parse_arguments(\"python script.py --arg1=21\")\n        self.assertEqual(result, (True, None))\n        self.assertEqual(parser.get_argument('arg1'), 21)\n        self.assertIsInstance(parser.get_argument('arg1'), int)\n\n    def test_parse_arguments_4(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1', True)\n        parser.add_argument('arg2', True)\n        result = parser.parse_arguments(\"python script.py --arg1=value1\")\n        self.assertEqual(result[0], False)\n        self.assertEqual(result[1], {'arg2'})\n\n    def test_parse_arguments_5(self):\n        parser = ArgumentParser()\n        parser.add_argument('arg1', True)\n        parser.add_argument('arg2', True)\n        parser.add_argument('arg3', True)\n        result = parser.parse_arguments(\"python script.py -arg2 value2\")\n        self.assertEqual(result[0], False)\n        self.assertIsInstance(result[1], set)\n        self.assertEqual(result[1], {'arg1', 'arg3'})\n```"
+  }
+]

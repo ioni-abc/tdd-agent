@@ -1,0 +1,37 @@
+[
+  {
+    "method": "add_stock",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_stock",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "buy_stock",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "sell_stock",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_portfolio_value",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_stock_value",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_portfolio_summary",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

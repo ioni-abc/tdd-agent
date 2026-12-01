@@ -1,0 +1,17 @@
+[
+  {
+    "method": "__format_line_feed",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "format_line_html_text",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "extract_code_from_html_text",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

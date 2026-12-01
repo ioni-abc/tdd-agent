@@ -1,0 +1,27 @@
+[
+  {
+    "method": "attack",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "heal",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "level_up",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "gain_exp",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "is_alive",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "method": "fix_path",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "add",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "parse",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "method": "add_employee",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "remove_employee",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "get_employee",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "update_employee",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "list_employees",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

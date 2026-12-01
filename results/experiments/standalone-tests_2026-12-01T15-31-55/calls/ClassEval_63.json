@@ -1,0 +1,26 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 985,
+    "output_tokens": 1759,
+    "seconds": 7.3,
+    "reply": "```python\nimport unittest\nfrom collections import Counter\n\n\nclass AgentTest_calculate_word_frequency(unittest.TestCase):\n\n    def test_calculate_word_frequency_1(self):\n        processor = NLPDataProcessor2()\n        words_list = [['this', 'is', 'a', 'test'], ['this', 'is', 'another', 'test']]\n        expected = {'this': 2, 'is': 2, 'test': 2, 'a': 1, 'another': 1}\n        self.assertEqual(processor.calculate_word_frequency(words_list), expected)\n\n    def test_calculate_word_frequency_2(self):\n        processor = NLPDataProcessor2()\n        words_list = [['a'] * 6 + ['b'] * 5 + ['c'] * 4 + ['d'] * 3 + ['e'] * 2 + ['f'] * 1]\n        result = processor.calculate_word_frequency(words_list)\n        self.assertEqual(len(result), 5)\n        self.assertEqual(result, {'a': 6, 'b': 5, 'c': 4, 'd': 3, 'e': 2})\n        self.assertNotIn('f', result)\n\n    def test_calculate_word_frequency_3(self):\n        processor = NLPDataProcessor2()\n        words_list = [['x', 'y', 'y', 'y', 'z', 'z']]\n        result = processor.calculate_word_frequency(words_list)\n        self.assertEqual(result, {'y': 3, 'z': 2, 'x': 1})\n        self.assertEqual(list(result.keys()), ['y', 'z', 'x'])\n        values = list(result.values())\n        self.assertEqual(values, sorted(values, reverse=True))\n\n    def test_calculate_word_frequency_4(self):\n        processor = NLPDataProcessor2()\n        words_list = [['hello', 'world', 'hello']]\n        expected = {'hello': 2, 'world': 1}\n        self.assertEqual(processor.calculate_word_frequency(words_list), expected)\n\n    def test_calculate_word_frequency_5(self):\n        processor = NLPDataProcessor2()\n        words_list = [['a', 'a', 'a'], ['a', 'b'], ['b', 'c'], ['c', 'd', 'e']]\n        result = processor.calculate_word_frequency(words_list)\n        self.assertEqual(result, {'a': 4, 'b': 2, 'c': 2, 'd': 1, 'e': 1})\n        self.assertEqual(list(result.keys())[0], 'a')\n        self.assertEqual(sum(result.values()), 10)\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1835,
+    "output_tokens": 1151,
+    "seconds": 5.2,
+    "reply": "```python\nimport unittest\n\nfrom collections import Counter\n\n\nclass AgentTest_process_data(unittest.TestCase):\n\n    def test_process_data_1(self):\n        processor = NLPDataProcessor2()\n        result = processor.process_data(['This is a test.'])\n        self.assertEqual(result, [['this', 'is', 'a', 'test']])\n\n    def test_process_data_2(self):\n        processor = NLPDataProcessor2()\n        result = processor.process_data(['Hello world', 'Foo bar baz'])\n        self.assertEqual(result, [['hello', 'world'], ['foo', 'bar', 'baz']])\n\n    def test_process_data_3(self):\n        processor = NLPDataProcessor2()\n        result = processor.process_data(['Python 3.11 rocks!!!'])\n        self.assertEqual(result, [['python', 'rocks']])\n\n    def test_process_data_4(self):\n        processor = NLPDataProcessor2()\n        result = processor.process_data(['ALL CAPS Mixed'])\n        self.assertEqual(result, [['all', 'caps', 'mixed']])\n\n    def test_process_data_5(self):\n        processor = NLPDataProcessor2()\n        self.assertEqual(processor.process_data([]), [])\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2244,
+    "output_tokens": 1379,
+    "seconds": 5.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_process(unittest.TestCase):\n\n    def test_process_1(self):\n        processor = NLPDataProcessor2()\n        string_list = ['This is a test.', 'This is another test.']\n        expected = {'this': 2, 'is': 2, 'test': 2, 'a': 1, 'another': 1}\n        self.assertEqual(processor.process(string_list), expected)\n\n    def test_process_2(self):\n        processor = NLPDataProcessor2()\n        string_list = [' '.join(['a'] * 6 + ['b'] * 5 + ['c'] * 4 + ['d'] * 3 + ['e'] * 2 + ['f'])]\n        result = processor.process(string_list)\n        self.assertEqual(len(result), 5)\n        self.assertEqual(result, {'a': 6, 'b': 5, 'c': 4, 'd': 3, 'e': 2})\n        self.assertNotIn('f', result)\n\n    def test_process_3(self):\n        processor = NLPDataProcessor2()\n        string_list = ['Python 3.11 rocks!!!', 'ROCKS, python?']\n        expected = {'python': 2, 'rocks': 2}\n        self.assertEqual(processor.process(string_list), expected)\n\n    def test_process_4(self):\n        processor = NLPDataProcessor2()\n        self.assertEqual(processor.process([]), {})\n\n    def test_process_5(self):\n        processor = NLPDataProcessor2()\n        string_list = ['x y y y z z']\n        result = processor.process(string_list)\n        self.assertEqual(result, {'y': 3, 'z': 2, 'x': 1})\n        self.assertEqual(list(result.keys()), ['y', 'z', 'x'])\n        values = list(result.values())\n        self.assertEqual(values, sorted(values, reverse=True))\n```"
+  }
+]

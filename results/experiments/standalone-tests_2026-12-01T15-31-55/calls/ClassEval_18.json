@@ -1,0 +1,58 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1327,
+    "output_tokens": 1376,
+    "seconds": 8.5,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest___iter__(unittest.TestCase):\n\n    def test___iter___1(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        it = camelize_map.__iter__()\n        self.assertTrue(hasattr(it, '__next__'))\n        self.assertIs(iter(it), it)\n\n    def test___iter___2(self):\n        camelize_map = CamelCaseMap()\n        self.assertEqual(list(camelize_map.__iter__()), [])\n\n    def test___iter___3(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        camelize_map['age'] = 30\n        keys = list(camelize_map.__iter__())\n        self.assertEqual(len(keys), 3)\n        self.assertEqual(sorted(keys), sorted(['firstName', 'lastName', 'age']))\n\n    def test___iter___4(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        camelize_map['age'] = 30\n        keys = list(camelize_map.__iter__())\n        self.assertNotIn('John', keys)\n        self.assertNotIn('Doe', keys)\n        self.assertNotIn(30, keys)\n\n    def test___iter___5(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        del camelize_map['first_name']\n        keys = list(camelize_map.__iter__())\n        self.assertEqual(keys, ['lastName'])\n\n\nif __name__ == '__main__':\n    unittest.main()\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1926,
+    "output_tokens": 842,
+    "seconds": 3.5,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest___len__(unittest.TestCase):\n\n    def test___len___1(self):\n        camelize_map = CamelCaseMap()\n        self.assertEqual(camelize_map.__len__(), 0)\n\n    def test___len___2(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        camelize_map['age'] = 30\n        self.assertEqual(camelize_map.__len__(), 3)\n\n    def test___len___3(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        self.assertIsInstance(camelize_map.__len__(), int)\n\n    def test___len___4(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        camelize_map['age'] = 30\n        del camelize_map['first_name']\n        self.assertEqual(camelize_map.__len__(), 2)\n\n    def test___len___5(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['first_name'] = 'new name'\n        self.assertEqual(camelize_map.__len__(), 1)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2402,
+    "output_tokens": 710,
+    "seconds": 3.2,
+    "reply": "```python\nimport unittest\n\nclass AgentTest__to_camel_case(unittest.TestCase):\n\n    def test__to_camel_case_1(self):\n        self.assertEqual(CamelCaseMap._to_camel_case('first_name'), 'firstName')\n\n    def test__to_camel_case_2(self):\n        self.assertEqual(CamelCaseMap._to_camel_case('home_phone_number'), 'homePhoneNumber')\n\n    def test__to_camel_case_3(self):\n        self.assertEqual(CamelCaseMap._to_camel_case('age'), 'age')\n\n    def test__to_camel_case_4(self):\n        camelize_map = CamelCaseMap()\n        self.assertEqual(camelize_map._to_camel_case('last_name'), 'lastName')\n\n    def test__to_camel_case_5(self):\n        result = CamelCaseMap._to_camel_case('first_name')\n        self.assertIsInstance(result, str)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2709,
+    "output_tokens": 908,
+    "seconds": 3.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest__convert_key(unittest.TestCase):\n\n    def test__convert_key_1(self):\n        camelize_map = CamelCaseMap()\n        self.assertEqual(camelize_map._convert_key('first_name'), 'firstName')\n\n    def test__convert_key_2(self):\n        camelize_map = CamelCaseMap()\n        self.assertEqual(camelize_map._convert_key('home_phone_number'), 'homePhoneNumber')\n\n    def test__convert_key_3(self):\n        camelize_map = CamelCaseMap()\n        self.assertEqual(camelize_map._convert_key('age'), 'age')\n\n    def test__convert_key_4(self):\n        camelize_map = CamelCaseMap()\n        result = camelize_map._convert_key('first_name')\n        self.assertIsInstance(result, str)\n\n    def test__convert_key_5(self):\n        camelize_map = CamelCaseMap()\n        self.assertEqual(\n            camelize_map._convert_key('last_name'),\n            CamelCaseMap._to_camel_case('last_name')\n        )\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3077,
+    "output_tokens": 1102,
+    "seconds": 4.9,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest___getitem__(unittest.TestCase):\n\n    def test___getitem___1(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        self.assertEqual(camelize_map['first_name'], 'John')\n\n    def test___getitem___2(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        self.assertEqual(camelize_map.__getitem__('first_name'), 'John')\n\n    def test___getitem___3(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        camelize_map['age'] = 30\n        self.assertEqual(camelize_map['first_name'], 'John')\n        self.assertEqual(camelize_map['last_name'], 'Doe')\n        self.assertEqual(camelize_map['age'], 30)\n\n    def test___getitem___4(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['first_name'] = 'new name'\n        self.assertEqual(camelize_map['first_name'], 'new name')\n\n    def test___getitem___5(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['age'] = 30\n        self.assertIsInstance(camelize_map['age'], int)\n        self.assertEqual(camelize_map['age'], 30)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 3594,
+    "output_tokens": 1014,
+    "seconds": 4.7,
+    "reply": "```python\nimport unittest\n\nclass AgentTest___setitem__(unittest.TestCase):\n\n    def test___setitem___1(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        self.assertEqual(camelize_map['first_name'], 'John')\n\n    def test___setitem___2(self):\n        camelize_map = CamelCaseMap()\n        result = camelize_map.__setitem__('first_name', 'John')\n        self.assertIsNone(result)\n\n    def test___setitem___3(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        self.assertEqual(list(camelize_map.__iter__()), ['firstName'])\n\n    def test___setitem___4(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['first_name'] = 'new name'\n        self.assertEqual(camelize_map['first_name'], 'new name')\n        self.assertEqual(camelize_map.__len__(), 1)\n\n    def test___setitem___5(self):\n        camelize_map = CamelCaseMap()\n        camelize_map.__setitem__('last_name', 'Doe')\n        self.assertEqual(camelize_map['last_name'], 'Doe')\n        self.assertEqual(camelize_map.__len__(), 1)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 4062,
+    "output_tokens": 1118,
+    "seconds": 4.7,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest___delitem__(unittest.TestCase):\n\n    def test___delitem___1(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        del camelize_map['first_name']\n        self.assertNotIn('first_name', camelize_map)\n\n    def test___delitem___2(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        result = camelize_map.__delitem__('first_name')\n        self.assertIsNone(result)\n\n    def test___delitem___3(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        camelize_map['age'] = 30\n        del camelize_map['first_name']\n        self.assertEqual(camelize_map.__len__(), 2)\n\n    def test___delitem___4(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        del camelize_map['first_name']\n        self.assertEqual(camelize_map['last_name'], 'Doe')\n        self.assertNotIn('firstName', list(camelize_map.__iter__()))\n\n    def test___delitem___5(self):\n        camelize_map = CamelCaseMap()\n        camelize_map['first_name'] = 'John'\n        camelize_map['last_name'] = 'Doe'\n        camelize_map['age'] = 30\n        camelize_map.__delitem__('last_name')\n        self.assertNotIn('last_name', camelize_map)\n        self.assertEqual(camelize_map['first_name'], 'John')\n        self.assertEqual(camelize_map['age'], 30)\n```"
+  }
+]

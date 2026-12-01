@@ -1,0 +1,22 @@
+[
+  {
+    "method": "create_table",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "insert_into_database",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "search_database",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "delete_from_database",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

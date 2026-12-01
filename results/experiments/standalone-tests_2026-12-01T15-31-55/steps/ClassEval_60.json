@@ -1,0 +1,22 @@
+[
+  {
+    "method": "create_table",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "insert_ticket",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "search_tickets_by_customer",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "delete_ticket",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

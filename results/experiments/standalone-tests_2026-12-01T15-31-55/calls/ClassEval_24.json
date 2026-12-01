@@ -1,0 +1,34 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 974,
+    "output_tokens": 743,
+    "seconds": 3.6,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_add(unittest.TestCase):\n\n    def test_add_1(self):\n        result = ComplexCalculator.add(1+2j, 3+4j)\n        self.assertEqual(result, 4+6j)\n        self.assertIsInstance(result, complex)\n\n    def test_add_2(self):\n        self.assertEqual(ComplexCalculator.add(5+7j, 0j), 5+7j)\n        self.assertEqual(ComplexCalculator.add(0j, 5+7j), 5+7j)\n\n    def test_add_3(self):\n        self.assertEqual(ComplexCalculator.add(-1-2j, -3-4j), -4-6j)\n\n    def test_add_4(self):\n        self.assertEqual(ComplexCalculator.add(2+3j, -2-3j), 0j)\n\n    def test_add_5(self):\n        self.assertEqual(ComplexCalculator.add(1.5+2.5j, 0.25+0.5j), 1.75+3j)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1317,
+    "output_tokens": 836,
+    "seconds": 3.6,
+    "reply": "```python\nclass AgentTest_subtract(unittest.TestCase):\n\n    def test_subtract_1(self):\n        result = ComplexCalculator.subtract(1+2j, 3+4j)\n        self.assertEqual(result, -2-2j)\n        self.assertIsInstance(result, complex)\n\n    def test_subtract_2(self):\n        self.assertEqual(ComplexCalculator.subtract(5+7j, 0j), 5+7j)\n        self.assertEqual(ComplexCalculator.subtract(0j, 5+7j), -5-7j)\n\n    def test_subtract_3(self):\n        self.assertEqual(ComplexCalculator.subtract(-1-2j, -1-2j), 0j)\n\n    def test_subtract_4(self):\n        self.assertEqual(ComplexCalculator.subtract(3+4j, 1+2j), 2+2j)\n        self.assertEqual(ComplexCalculator.subtract(1+2j, 3+4j), -2-2j)\n\n    def test_subtract_5(self):\n        self.assertEqual(ComplexCalculator.subtract(1.5+2.5j, 0.25+0.5j), 1.25+2j)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 1711,
+    "output_tokens": 952,
+    "seconds": 3.8,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_multiply(unittest.TestCase):\n\n    def test_multiply_1(self):\n        result = ComplexCalculator.multiply(1+2j, 3+4j)\n        self.assertEqual(result, -5+10j)\n        self.assertIsInstance(result, complex)\n\n    def test_multiply_2(self):\n        self.assertEqual(ComplexCalculator.multiply(5+7j, 0j), 0j)\n        self.assertEqual(ComplexCalculator.multiply(0j, 5+7j), 0j)\n\n    def test_multiply_3(self):\n        self.assertEqual(ComplexCalculator.multiply(1+0j, -3+2j), -3+2j)\n        self.assertEqual(ComplexCalculator.multiply(-3+2j, 1+0j), -3+2j)\n\n    def test_multiply_4(self):\n        self.assertEqual(ComplexCalculator.multiply(1j, 1j), -1+0j)\n        self.assertEqual(ComplexCalculator.multiply(2j, 3j), -6+0j)\n\n    def test_multiply_5(self):\n        self.assertEqual(ComplexCalculator.multiply(1.5+2.5j, 0.25+0.5j), -0.875+1.375j)\n```"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 2138,
+    "output_tokens": 1252,
+    "seconds": 7.4,
+    "reply": "```python\nimport unittest\n\n\nclass AgentTest_divide(unittest.TestCase):\n\n    def test_divide_1(self):\n        result = ComplexCalculator.divide(1+2j, 3+4j)\n        self.assertAlmostEqual(result.real, 0.44)\n        self.assertAlmostEqual(result.imag, 0.08)\n        self.assertIsInstance(result, complex)\n\n    def test_divide_2(self):\n        result = ComplexCalculator.divide(5+7j, 1+0j)\n        self.assertAlmostEqual(result.real, 5)\n        self.assertAlmostEqual(result.imag, 7)\n        result = ComplexCalculator.divide(0j, 5+7j)\n        self.assertAlmostEqual(result.real, 0)\n        self.assertAlmostEqual(result.imag, 0)\n\n    def test_divide_3(self):\n        result = ComplexCalculator.divide(-1-2j, -1-2j)\n        self.assertAlmostEqual(result.real, 1)\n        self.assertAlmostEqual(result.imag, 0)\n\n    def test_divide_4(self):\n        result = ComplexCalculator.divide(3+4j, 1j)\n        self.assertAlmostEqual(result.real, 4)\n        self.assertAlmostEqual(result.imag, -3)\n\n    def test_divide_5(self):\n        result = ComplexCalculator.divide(1.5+2.5j, 0.25+0.5j)\n        self.assertAlmostEqual(result.real, 5.2)\n        self.assertAlmostEqual(result.imag, -0.4)\n```"
+  }
+]

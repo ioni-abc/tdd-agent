@@ -1,0 +1,22 @@
+[
+  {
+    "method": "random_food_position",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "reset",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "eat_food",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "move",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "method": "clean_non_binary_chars",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "calculate_binary_info",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "convert_to_ascii",
+    "tests_written": 5,
+    "tests_valid": true
+  },
+  {
+    "method": "convert_to_utf8",
+    "tests_written": 5,
+    "tests_valid": true
+  }
+]
