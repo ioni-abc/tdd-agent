@@ -6,12 +6,12 @@ Design decision: ADR 012. This note walks through the code.
 
 ```python
 def test_header(task) -> str:          # the imports before the first "class" in task["test"]
-def tests_for_method(task, method):    # the seam for a later split: today the method's full test class
+def tests_for_method(task, method):    # the method's full test class
 def methods_in_order(task):            # each method after the methods it calls
 ```
 
 - **`test_header`:** the per-method test copies start with `class ...` and have no imports. In all 100 tasks the part before the first class is imports only.
-- **`tests_for_method`:** the only place the agent gets tests from. A visible/hidden split (ADR 011) would change only this function.
+- **`tests_for_method`:** the only place the agent gets tests from.
 - **`methods_in_order`:**
 
   ```python
