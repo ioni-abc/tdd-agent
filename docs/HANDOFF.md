@@ -119,6 +119,11 @@ For an LLM assistant taking over this project. It describes what exists, what wa
 ### Step 10: tried and removed (27 Nov)
 - A "doubt check" (asking the agent whether its given tests fit the docstring) and a `tdd-doubt` agent were written and then removed at user's request (code reverted in `dcd17fb`, note removed in `fcb370e`). Do not reintroduce them unless he asks.
 
+### Step 11: new design and three truths (1 Dec)
+- The professor's design: main comparison #1 (no TDD) vs #3 (TDD); #2 to a side chapter; report class and method level; the shown/hidden split is dropped.
+- `scripts/cross_grade.py` grades one run's code on another run's tests. `standalone-tests` (`src/tdd_agent/agents/standalone_tests.py`) is a suite written like #3's tests and seen by no agent. Branch `standalone-tests`.
+- On `standalone-tests`: #3 88/100 classes, #1 82/100, #2 69/100, `task["solution_code"]` 55/100. Details and the reading of the 12 differing classes: `notes/standalone-tests-results.md`.
+
 ## 5. What the results support, and what not
 
 - **Supported:** on tests the docstring backs, the three agents are within about 2 points. Most of the headline gap (54 classes) is in tests the docstring does not back; on `stated` tests it falls to 14. Given tests, the bm-tests-agent satisfies all 44 `contradicts` tests, i.e. it follows the tests over the docstring.

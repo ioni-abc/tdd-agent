@@ -32,6 +32,7 @@ Notes are for me. Decisions feed the design chapter of the thesis.
 | [tdd-own-results.md](notes/tdd-own-results.md) | the agent that writes its own tests: three evaluations (43/100, 100/100, 59/100), the 41 classes where the BM's code fails its tests |
 | [label-examples.md](notes/label-examples.md) | the labels `no_method_info` and `other_inconsistency`, each with a real example from ClassEval_1 |
 | [cross-check-results-and-where-we-stand.md](notes/cross-check-results-and-where-we-stand.md) | pass rate per test label for the three agents, what it supports, and the open concern about the thesis's contribution |
+| [standalone-tests-results.md](notes/standalone-tests-results.md) | #1 vs #3 under three truths (benchmark's tests, #3's tests, standalone-tests); why TDD leads on standalone-tests |
 
 ## Decision records
 
