@@ -1,0 +1,12 @@
+{
+  "task_id": "ClassEval_25",
+  "counts": {
+    "tests_total": 15,
+    "tests_passed": 14,
+    "tests_failed": 1,
+    "tests_errored": 0
+  },
+  "class_passed": false,
+  "timed_out": false,
+  "log": "test__save_cookies_1 (temp_file.AgentTest__save_cookies.test__save_cookies_1) ... ok\ntest__save_cookies_2 (temp_file.AgentTest__save_cookies.test__save_cookies_2) ... ok\ntest__save_cookies_3 (temp_file.AgentTest__save_cookies.test__save_cookies_3) ... ok\ntest__save_cookies_4 (temp_file.AgentTest__save_cookies.test__save_cookies_4) ... ok\ntest__save_cookies_5 (temp_file.AgentTest__save_cookies.test__save_cookies_5) ... ok\ntest_get_cookies_1 (temp_file.AgentTest_get_cookies.test_get_cookies_1) ... ok\ntest_get_cookies_2 (temp_file.AgentTest_get_cookies.test_get_cookies_2) ... ok\ntest_get_cookies_3 (temp_file.AgentTest_get_cookies.test_get_cookies_3) ... ok\ntest_get_cookies_4 (temp_file.AgentTest_get_cookies.test_get_cookies_4) ... ok\ntest_get_cookies_5 (temp_file.AgentTest_get_cookies.test_get_cookies_5) ... ok\ntest_load_cookies_1 (temp_file.AgentTest_load_cookies.test_load_cookies_1) ... ok\ntest_load_cookies_2 (temp_file.AgentTest_load_cookies.test_load_cookies_2) ... ok\ntest_load_cookies_3 (temp_file.AgentTest_load_cookies.test_load_cookies_3) ... ok\ntest_load_cookies_4 (temp_file.AgentTest_load_cookies.test_load_cookies_4) ... ok\ntest_load_cookies_5 (temp_file.AgentTest_load_cookies.test_load_cookies_5) ... FAIL\n\n======================================================================\nFAIL: test_load_cookies_5 (temp_file.AgentTest_load_cookies.test_load_cookies_5)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmps707jgqp/temp_file.py\", line 133, in test_load_cookies_5\n    self.assertEqual(cookies_util.load_cookies(),\nAssertionError: {'key1': 'old'} != {'key1': 'new', 'key3': 'value3'}\n- {'key1': 'old'}\n+ {'key1': 'new', 'key3': 'value3'}\n\n----------------------------------------------------------------------\nRan 15 tests in 0.008s\n\nFAILED (failures=1)\n"
+}

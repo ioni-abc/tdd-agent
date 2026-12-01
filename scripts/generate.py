@@ -14,6 +14,7 @@ from tdd_agent.agents.baseline import BaselineAgent
 from tdd_agent.agents.tdd import TDDAgent
 from tdd_agent.agents.tdd_mixed_tests import TDDMixedTestsAgent
 from tdd_agent.agents.tdd_own_tests import TDDOwnTestsAgent
+from tdd_agent.agents.standalone_tests import StandaloneTestsWriter
 from tdd_agent.agents.interface import Agent
 from tdd_agent.dataset import load_tasks
 from tdd_agent.llm import LLM
@@ -25,6 +26,7 @@ AGENTS = {
     "tdd": TDDAgent,  # experiment 1: ClassEval's tests
     "tdd-own": TDDOwnTestsAgent,  # experiment 2: its own tests
     "tdd-mixed": TDDMixedTestsAgent,  # experiment 3: some of ClassEval's, the rest its own
+    "standalone-tests": StandaloneTestsWriter,  # an evaluation suite written like tdd-own's tests, no code
 }
 
 

@@ -1,0 +1,12 @@
+{
+  "task_id": "ClassEval_97",
+  "counts": {
+    "tests_total": 10,
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "tests_errored": 0
+  },
+  "class_passed": true,
+  "timed_out": false,
+  "log": "test_is_valid_input_1 (temp_file.AgentTest_is_valid_input.test_is_valid_input_1) ... ok\ntest_is_valid_input_2 (temp_file.AgentTest_is_valid_input.test_is_valid_input_2) ... ok\ntest_is_valid_input_3 (temp_file.AgentTest_is_valid_input.test_is_valid_input_3) ... ok\ntest_is_valid_input_4 (temp_file.AgentTest_is_valid_input.test_is_valid_input_4) ... ok\ntest_is_valid_input_5 (temp_file.AgentTest_is_valid_input.test_is_valid_input_5) ... ok\ntest_text2int_1 (temp_file.AgentTest_text2int.test_text2int_1) ... ok\ntest_text2int_2 (temp_file.AgentTest_text2int.test_text2int_2) ... ok\ntest_text2int_3 (temp_file.AgentTest_text2int.test_text2int_3) ... ok\ntest_text2int_4 (temp_file.AgentTest_text2int.test_text2int_4) ... ok\ntest_text2int_5 (temp_file.AgentTest_text2int.test_text2int_5) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nOK\n"
+}

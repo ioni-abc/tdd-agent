@@ -5,9 +5,12 @@ scripts/label_tests.py (results/analysis/benchmark_labels.csv), by (task_id, tes
 name). A test belongs to the group of its label:
   stated, unstated, contradicts, other_inconsistency
   no_method_info       class-level tests, not judged
-For each run it reports the pass rate per group and two class counts:
+For each run it reports the pass rate per group, and classes and methods passing:
   - classes passing all tests (as graded; matches the run's own count)
   - classes passing all their `stated` tests (classes without a stated test are left out)
+  - methods passing all their tests: a method is the test class that methods_info[i]["test_class"]
+    names; the 108 `no_method_info` tests belong to no method and are left out
+  - methods passing all their `stated` tests (methods without a stated test are left out)
 
 From the project root (after label_tests.py):
     uv run python scripts/rescore_stated.py
@@ -70,25 +73,31 @@ def run_results(run_dir: Path) -> dict:
 
 
 def score(results: dict, group: dict) -> tuple[dict, dict]:
-    """Pass counts per group, and class counts: (all tests, all stated tests)."""
+    """Pass counts per group, and counts of classes and methods: (all tests, all stated tests)."""
     by_group = defaultdict(lambda: [0, 0])
     all_ok, stated_ok, stated_n = defaultdict(lambda: True), defaultdict(lambda: True), Counter()
+    m_all_ok, m_stated_ok, m_stated_n = defaultdict(lambda: True), defaultdict(lambda: True), Counter()
     for key, ok in results.items():
         all_ok[key[0]] &= ok
         if key not in group:
             continue
         by_group[group[key]][0] += ok
         by_group[group[key]][1] += 1
+        method = key[:2]  # (task_id, test class): one test class per method
+        if group[key] != "no_method_info":
+            m_all_ok[method] &= ok
         if group[key] == "stated":
             stated_n[key[0]] += 1
             stated_ok[key[0]] &= ok
-    classes = {
-        "all_passed": sum(all_ok.values()),
-        "all_total": len(all_ok),
-        "stated_passed": sum(stated_ok[t] for t in stated_n),
-        "stated_total": len(stated_n),
+            m_stated_n[method] += 1
+            m_stated_ok[method] &= ok
+    counts = {
+        "classes_all_tests": (sum(all_ok.values()), len(all_ok)),
+        "classes_stated_tests": (sum(stated_ok[t] for t in stated_n), len(stated_n)),
+        "methods_all_tests": (sum(m_all_ok.values()), len(m_all_ok)),
+        "methods_stated_tests": (sum(m_stated_ok[m] for m in m_stated_n), len(m_stated_n)),
     }
-    return by_group, classes
+    return by_group, counts
 
 
 def main() -> None:
@@ -101,17 +110,16 @@ def main() -> None:
 
     rows = []
     for name in runs:
-        by_group, classes = score(run_results(config.RESULTS_DIR / "experiments" / name), group)
+        by_group, counts = score(run_results(config.RESULTS_DIR / "experiments" / name), group)
         print(f"\n{name}")
         for g in GROUPS:
             passed, total = by_group[g]
             if total:
                 print(f"  {g:20s} {passed}/{total} = {passed / total * 100:.1f}%")
                 rows.append({"run": name, "group": g, "passed": passed, "total": total})
-        print(f"  classes passing all tests (as graded): {classes['all_passed']}/{classes['all_total']}")
-        print(f"  classes passing all stated tests:      {classes['stated_passed']}/{classes['stated_total']}")
-        rows.append({"run": name, "group": "classes_all_tests", "passed": classes["all_passed"], "total": classes["all_total"]})
-        rows.append({"run": name, "group": "classes_stated_tests", "passed": classes["stated_passed"], "total": classes["stated_total"]})
+        for key, (passed, total) in counts.items():
+            print(f"  {key.replace('_', ' '):22s} {passed}/{total} = {passed / total * 100:.1f}%")
+            rows.append({"run": name, "group": key, "passed": passed, "total": total})
 
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["run", "group", "passed", "total"])

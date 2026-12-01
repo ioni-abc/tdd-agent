@@ -1,0 +1,12 @@
+{
+  "task_id": "ClassEval_44",
+  "counts": {
+    "tests_total": 15,
+    "tests_passed": 15,
+    "tests_failed": 0,
+    "tests_errored": 0
+  },
+  "class_passed": true,
+  "timed_out": false,
+  "log": "test___format_line_feed_1 (temp_file.AgentTest___format_line_feed.test___format_line_feed_1) ... ok\ntest___format_line_feed_2 (temp_file.AgentTest___format_line_feed.test___format_line_feed_2) ... ok\ntest___format_line_feed_3 (temp_file.AgentTest___format_line_feed.test___format_line_feed_3) ... ok\ntest___format_line_feed_4 (temp_file.AgentTest___format_line_feed.test___format_line_feed_4) ... ok\ntest___format_line_feed_5 (temp_file.AgentTest___format_line_feed.test___format_line_feed_5) ... ok\ntest_extract_code_from_html_text_1 (temp_file.AgentTest_extract_code_from_html_text.test_extract_code_from_html_text_1) ... ok\ntest_extract_code_from_html_text_2 (temp_file.AgentTest_extract_code_from_html_text.test_extract_code_from_html_text_2) ... ok\ntest_extract_code_from_html_text_3 (temp_file.AgentTest_extract_code_from_html_text.test_extract_code_from_html_text_3) ... ok\ntest_extract_code_from_html_text_4 (temp_file.AgentTest_extract_code_from_html_text.test_extract_code_from_html_text_4) ... ok\ntest_extract_code_from_html_text_5 (temp_file.AgentTest_extract_code_from_html_text.test_extract_code_from_html_text_5) ... ok\ntest_format_line_html_text_1 (temp_file.AgentTest_format_line_html_text.test_format_line_html_text_1) ... ok\ntest_format_line_html_text_2 (temp_file.AgentTest_format_line_html_text.test_format_line_html_text_2) ... ok\ntest_format_line_html_text_3 (temp_file.AgentTest_format_line_html_text.test_format_line_html_text_3) ... ok\ntest_format_line_html_text_4 (temp_file.AgentTest_format_line_html_text.test_format_line_html_text_4) ... ok\ntest_format_line_html_text_5 (temp_file.AgentTest_format_line_html_text.test_format_line_html_text_5) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.003s\n\nOK\n"
+}
