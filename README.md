@@ -26,7 +26,6 @@ The tasks come from **[ClassEval](https://github.com/FudanSELab/ClassEval)** (Du
 ## Next steps
 
 - [ ] TDD agent: receives ClassEval's tests one at a time and works in a red → green → refactor loop
-- [ ] Variant with held-out tests, so the agent never sees the tests it is graded on
 - [ ] Compare against the baseline: pass rate, cost (tokens) and number of iterations
 - [ ] Validate on real open-source Python projects
 
