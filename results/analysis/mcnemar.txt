@@ -1,0 +1,5 @@
+A = baseline_2026-11-19T14-38-59
+B = tdd-own_2026-11-19T14-38-57
+standalone   methods=410  A=388  B=396  only A=3  only B=11  p=0.057
+bm all       methods=409  A=332  B=318  only A=21  only B=7  p=0.013
+bm stated    methods=376  A=357  B=355  only A=5  only B=3  p=0.727
